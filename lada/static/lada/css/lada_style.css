@@ -244,6 +244,10 @@ body {
     transform: translateX(-30%);
 }
 
+.q-info-tip em {
+    font-style: italic;
+}
+
 .q-info:hover .q-info-tip,
 .q-info:focus .q-info-tip {
     opacity: 1;
@@ -301,6 +305,11 @@ body {
 .q-option.is-locked {
     color: #9a9a9a;
     cursor: not-allowed;
+}
+
+/* Su Access gli scopi non si vedono. Se arrivano da prima, i campi nascosti li inviano lo stesso. */
+.q-not-shown {
+    display: none !important;
 }
 
 .q-option.is-locked input {

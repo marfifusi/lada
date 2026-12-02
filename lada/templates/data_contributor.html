@@ -20,7 +20,7 @@
 
 <form id="contributor-questionnaire" class="questionnaire" hidden>
     <section id="step-share" aria-labelledby="share-title">
-        <h2 id="share-title" tabindex="-1">Share modifications<button type="button" class="q-info" aria-label="About sharing modifications" aria-describedby="share-info"><span aria-hidden="true">i</span><span id="share-info" class="q-info-tip" role="tooltip">Sharing a version of your data that has been changed.</span></button></h2>
+        <h2 id="share-title" tabindex="-1">Share modifications<button type="button" class="q-info" aria-label="About sharing modifications" aria-describedby="share-info"><span aria-hidden="true">i</span><span id="share-info" class="q-info-tip" role="tooltip"><em>Share modifications</em> means that you allow others to share a version of your data that they have changed.</span></button></h2>
         <p id="share-prompt" class="q-prompt">Do you want to specify restrictions on <strong>sharing modified versions</strong> of your data?</p>
         <div class="q-options" role="group" aria-labelledby="share-prompt">
             <label class="q-option" for="share-none">
@@ -77,7 +77,7 @@
         </div>
     </section>
     <section id="step-distribute" aria-labelledby="distribute-title" hidden>
-        <h2 id="distribute-title" tabindex="-1">Distribution<button type="button" class="q-info" aria-label="About distribution" aria-describedby="distribute-info"><span aria-hidden="true">i</span><span id="distribute-info" class="q-info-tip" role="tooltip">Providing copies of your data to the public.</span></button></h2>
+        <h2 id="distribute-title" tabindex="-1">Distribution<button type="button" class="q-info" aria-label="About distribution" aria-describedby="distribute-info"><span aria-hidden="true">i</span><span id="distribute-info" class="q-info-tip" role="tooltip"><em>Distribution</em> means that you allow others to give copies of your data to other people.</span></button></h2>
         <p id="distribute-prompt" class="q-prompt">Do you want to specify additional restrictions on <strong>distributing</strong> your data?</p>
         <div class="q-options" role="group" aria-labelledby="distribute-prompt">
             <label class="q-option" for="distribute-none">
@@ -134,7 +134,7 @@
         </div>
     </section>
     <section id="step-reproduce" aria-labelledby="reproduce-title" hidden>
-        <h2 id="reproduce-title" tabindex="-1">Reproducing<button type="button" class="q-info" aria-label="About reproducing" aria-describedby="reproduce-info"><span aria-hidden="true">i</span><span id="reproduce-info" class="q-info-tip" role="tooltip">Making copies of your data, in whole or in part.</span></button></h2>
+        <h2 id="reproduce-title" tabindex="-1">Reproducing<button type="button" class="q-info" aria-label="About reproducing" aria-describedby="reproduce-info"><span aria-hidden="true">i</span><span id="reproduce-info" class="q-info-tip" role="tooltip"><em>Reproducing</em> means that you allow others to make copies of your data.</span></button></h2>
         <p id="reproduce-prompt" class="q-prompt">Do you want to specify additional restrictions on <strong>reproducing</strong> your data?</p>
         <div class="q-options" role="group" aria-labelledby="reproduce-prompt">
             <label class="q-option" for="reproduce-none">
@@ -191,18 +191,18 @@
         </div>
     </section>
     <section id="step-access" aria-labelledby="access-title" hidden>
-        <h2 id="access-title" tabindex="-1">Access<button type="button" class="q-info" aria-label="About access" aria-describedby="access-info"><span aria-hidden="true">i</span><span id="access-info" class="q-info-tip" role="tooltip">Letting others view your data, at a place and time they choose.</span></button></h2>
+        <h2 id="access-title" tabindex="-1">Access<button type="button" class="q-info" aria-label="About access" aria-describedby="access-info"><span aria-hidden="true">i</span><span id="access-info" class="q-info-tip" role="tooltip"><em>Access</em> means that you allow others to view your data.</span></button></h2>
         <p id="access-prompt" class="q-prompt">Do you want to specify restrictions on <strong>accessing</strong> your data?</p>
         <div class="q-options" role="group" aria-labelledby="access-prompt">
             <label class="q-option" for="access-none">
                 <input type="checkbox" id="access-none" name="access_none" value="no">
                 <span>No</span>
             </label>
-            <label class="q-option" for="access-purpose">
+            <label class="q-option q-not-shown" for="access-purpose">
                 <input type="checkbox" id="access-purpose" name="access_purpose_restriction" value="yes">
                 <span>For certain purposes only</span>
             </label>
-            <div id="access-purpose-panel" class="q-panel" hidden>
+            <div id="access-purpose-panel" class="q-panel q-not-shown" hidden>
                 <span class="q-subheading" id="access-purpose-label">Purposes</span>
                 <div class="q-options" role="group" aria-labelledby="access-purpose-label">
                     <label class="q-option" for="purpose-non-commercial">
@@ -248,7 +248,7 @@
         </div>
     </section>
     <section id="step-sharealike" aria-labelledby="sharealike-title" hidden>
-        <h2 id="sharealike-title" tabindex="-1">ShareAlike<button type="button" class="q-info" aria-label="About ShareAlike" aria-describedby="sharealike-info"><span aria-hidden="true">i</span><span id="sharealike-info" class="q-info-tip" role="tooltip">If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.</span></button></h2>
+        <h2 id="sharealike-title" tabindex="-1">ShareAlike<button type="button" class="q-info" aria-label="About ShareAlike" aria-describedby="sharealike-info"><span aria-hidden="true">i</span><span id="sharealike-info" class="q-info-tip" role="tooltip"><em>ShareAlike</em> means that if someone changes your data, they have to share their version under the same license as yours.</span></button></h2>
         <p id="sharealike-prompt" class="q-prompt">If they create derivative data or works, must they distribute them under the same license as the originals?</p>
         <div class="q-options" role="radiogroup" aria-labelledby="sharealike-prompt">
             <label class="q-option" for="sharealike-yes">

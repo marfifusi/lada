@@ -237,6 +237,7 @@
         }).get();
         if (keptPurposes.length) {
             lockChecked($("#" + prefix + "-purpose"));
+            /* Su Access il pannello ha q-not-shown: non compare, ma le caselle bloccate creano i campi che il form invia. */
             showLockedPanel("#" + prefix + "-purpose-panel");
             $("#" + prefix + "-purpose-panel input").each(function () {
                 if (keptPurposes.indexOf(this.value) !== -1) {
