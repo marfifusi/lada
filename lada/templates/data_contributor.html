@@ -19,61 +19,118 @@
 </div>
 
 <form id="contributor-questionnaire" class="questionnaire" hidden>
-    <section id="step-access" aria-labelledby="access-title">
-        <h2 id="access-title" tabindex="-1">Access<button type="button" class="q-info" aria-label="About access" aria-describedby="access-info"><span aria-hidden="true">i</span><span id="access-info" class="q-info-tip" role="tooltip">Letting others view your data, at a place and time they choose.</span></button></h2>
-        <p id="access-prompt" class="q-prompt">Do you want to specify restrictions on <strong>accessing</strong> your data?</p>
-        <div class="q-options" role="group" aria-labelledby="access-prompt">
-            <label class="q-option" for="access-none">
-                <input type="checkbox" id="access-none" name="access_none" value="no">
+    <section id="step-share" aria-labelledby="share-title">
+        <h2 id="share-title" tabindex="-1">Share modifications<button type="button" class="q-info" aria-label="About sharing modifications" aria-describedby="share-info"><span aria-hidden="true">i</span><span id="share-info" class="q-info-tip" role="tooltip">Sharing a version of your data that has been changed.</span></button></h2>
+        <p id="share-prompt" class="q-prompt">Do you want to specify restrictions on <strong>sharing modified versions</strong> of your data?</p>
+        <div class="q-options" role="group" aria-labelledby="share-prompt">
+            <label class="q-option" for="share-none">
+                <input type="checkbox" id="share-none" name="share_none" value="no">
                 <span>No</span>
             </label>
-            <label class="q-option" for="access-purpose">
-                <input type="checkbox" id="access-purpose" name="access_purpose_restriction" value="yes">
+            <label class="q-option" for="share-purpose">
+                <input type="checkbox" id="share-purpose" name="share_purpose_restriction" value="yes">
                 <span>For certain purposes only</span>
             </label>
-            <div id="access-purpose-panel" class="q-panel" hidden>
-                <span class="q-subheading" id="access-purpose-label">Purposes</span>
-                <div class="q-options" role="group" aria-labelledby="access-purpose-label">
-                    <label class="q-option" for="purpose-non-commercial">
-                        <input type="checkbox" id="purpose-non-commercial" name="access_purpose" value="non-commercial">
+            <div id="share-purpose-panel" class="q-panel" hidden>
+                <span class="q-subheading" id="share-purpose-label">Purposes</span>
+                <div class="q-options" role="group" aria-labelledby="share-purpose-label">
+                    <label class="q-option" for="share-purpose-non-commercial">
+                        <input type="checkbox" id="share-purpose-non-commercial" name="share_purpose" value="non-commercial">
                         <span>Non-commercial</span>
                     </label>
-                    <label class="q-option" for="purpose-research">
-                        <input type="checkbox" id="purpose-research" name="access_purpose" value="research">
+                    <label class="q-option" for="share-purpose-research">
+                        <input type="checkbox" id="share-purpose-research" name="share_purpose" value="research">
                         <span>Research</span>
                     </label>
-                    <label class="q-option" for="purpose-teaching">
-                        <input type="checkbox" id="purpose-teaching" name="access_purpose" value="teaching">
+                    <label class="q-option" for="share-purpose-teaching">
+                        <input type="checkbox" id="share-purpose-teaching" name="share_purpose" value="teaching">
                         <span>Teaching</span>
                     </label>
-                    <label class="q-option" for="purpose-internal">
-                        <input type="checkbox" id="purpose-internal" name="access_purpose" value="internal-use">
-                        <span>Internal use within the organisation</span>
+                    <label class="q-option" for="share-purpose-internal">
+                        <input type="checkbox" id="share-purpose-internal" name="share_purpose" value="internal-use">
+                        <span>Internal use within the organization</span>
                     </label>
                 </div>
             </div>
-            <label class="q-option" for="access-date">
-                <input type="checkbox" id="access-date" name="access_date_restriction" value="yes">
+            <label class="q-option" for="share-date">
+                <input type="checkbox" id="share-date" name="share_date_restriction" value="yes">
                 <span>From a certain date only</span>
             </label>
-            <div id="access-date-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="access-from-date">From</label>
-                <input type="date" id="access-from-date" name="access_from_date" class="q-control">
+            <div id="share-date-panel" class="q-panel" hidden>
+                <label class="q-subheading" for="share-from-date">From</label>
+                <input type="date" id="share-from-date" name="share_from_date" class="q-control">
             </div>
-            <label class="q-option" for="access-place">
-                <input type="checkbox" id="access-place" name="access_place_restriction" value="yes">
+            <label class="q-option" for="share-place">
+                <input type="checkbox" id="share-place" name="share_place_restriction" value="yes">
                 <span>In a certain place only</span>
             </label>
-            <div id="access-place-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="access-place-select">Place</label>
-                <select id="access-place-select" name="access_place" class="q-control">
+            <div id="share-place-panel" class="q-panel" hidden>
+                <label class="q-subheading" for="share-place-select">Place</label>
+                <select id="share-place-select" name="share_place" class="q-control">
                     <option value="">Select a place</option>
                 </select>
             </div>
         </div>
         <div class="q-nav">
-            <button type="button" id="access-back" class="btn-lada">Back</button>
-            <button type="button" id="access-next" class="btn-lada">Next</button>
+            <button type="button" id="share-back" class="btn-lada">Back</button>
+            <button type="button" id="share-next" class="btn-lada">Next</button>
+        </div>
+    </section>
+    <section id="step-distribute" aria-labelledby="distribute-title" hidden>
+        <h2 id="distribute-title" tabindex="-1">Distribution<button type="button" class="q-info" aria-label="About distribution" aria-describedby="distribute-info"><span aria-hidden="true">i</span><span id="distribute-info" class="q-info-tip" role="tooltip">Providing copies of your data to the public.</span></button></h2>
+        <p id="distribute-prompt" class="q-prompt">Do you want to specify additional restrictions on <strong>distributing</strong> your data?</p>
+        <div class="q-options" role="group" aria-labelledby="distribute-prompt">
+            <label class="q-option" for="distribute-none">
+                <input type="checkbox" id="distribute-none" name="distribute_none" value="no">
+                <span>No</span>
+            </label>
+            <label class="q-option" for="distribute-purpose">
+                <input type="checkbox" id="distribute-purpose" name="distribute_purpose_restriction" value="yes">
+                <span>For certain purposes only</span>
+            </label>
+            <div id="distribute-purpose-panel" class="q-panel" hidden>
+                <span class="q-subheading" id="distribute-purpose-label">Purposes</span>
+                <div class="q-options" role="group" aria-labelledby="distribute-purpose-label">
+                    <label class="q-option" for="distribute-purpose-non-commercial">
+                        <input type="checkbox" id="distribute-purpose-non-commercial" name="distribute_purpose" value="non-commercial">
+                        <span>Non-commercial</span>
+                    </label>
+                    <label class="q-option" for="distribute-purpose-research">
+                        <input type="checkbox" id="distribute-purpose-research" name="distribute_purpose" value="research">
+                        <span>Research</span>
+                    </label>
+                    <label class="q-option" for="distribute-purpose-teaching">
+                        <input type="checkbox" id="distribute-purpose-teaching" name="distribute_purpose" value="teaching">
+                        <span>Teaching</span>
+                    </label>
+                    <label class="q-option" for="distribute-purpose-internal">
+                        <input type="checkbox" id="distribute-purpose-internal" name="distribute_purpose" value="internal-use">
+                        <span>Internal use within the organization</span>
+                    </label>
+                </div>
+            </div>
+            <label class="q-option" for="distribute-date">
+                <input type="checkbox" id="distribute-date" name="distribute_date_restriction" value="yes">
+                <span>From a certain date only</span>
+            </label>
+            <div id="distribute-date-panel" class="q-panel" hidden>
+                <label class="q-subheading" for="distribute-from-date">From</label>
+                <input type="date" id="distribute-from-date" name="distribute_from_date" class="q-control">
+            </div>
+            <label class="q-option" for="distribute-place">
+                <input type="checkbox" id="distribute-place" name="distribute_place_restriction" value="yes">
+                <span>In a certain place only</span>
+            </label>
+            <div id="distribute-place-panel" class="q-panel" hidden>
+                <label class="q-subheading" for="distribute-place-select">Place</label>
+                <select id="distribute-place-select" name="distribute_place" class="q-control">
+                    <option value="">Select a place</option>
+                </select>
+            </div>
+        </div>
+        <div class="q-nav">
+            <button type="button" id="distribute-back" class="btn-lada">Back</button>
+            <button type="button" id="distribute-next" class="btn-lada">Next</button>
         </div>
     </section>
     <section id="step-reproduce" aria-labelledby="reproduce-title" hidden>
@@ -105,7 +162,7 @@
                     </label>
                     <label class="q-option" for="reproduce-purpose-internal">
                         <input type="checkbox" id="reproduce-purpose-internal" name="reproduce_purpose" value="internal-use">
-                        <span>Internal use within the organisation</span>
+                        <span>Internal use within the organization</span>
                     </label>
                 </div>
             </div>
@@ -131,6 +188,81 @@
         <div class="q-nav">
             <button type="button" id="reproduce-back" class="btn-lada">Back</button>
             <button type="button" id="reproduce-next" class="btn-lada">Next</button>
+        </div>
+    </section>
+    <section id="step-access" aria-labelledby="access-title" hidden>
+        <h2 id="access-title" tabindex="-1">Access<button type="button" class="q-info" aria-label="About access" aria-describedby="access-info"><span aria-hidden="true">i</span><span id="access-info" class="q-info-tip" role="tooltip">Letting others view your data, at a place and time they choose.</span></button></h2>
+        <p id="access-prompt" class="q-prompt">Do you want to specify restrictions on <strong>accessing</strong> your data?</p>
+        <div class="q-options" role="group" aria-labelledby="access-prompt">
+            <label class="q-option" for="access-none">
+                <input type="checkbox" id="access-none" name="access_none" value="no">
+                <span>No</span>
+            </label>
+            <label class="q-option" for="access-purpose">
+                <input type="checkbox" id="access-purpose" name="access_purpose_restriction" value="yes">
+                <span>For certain purposes only</span>
+            </label>
+            <div id="access-purpose-panel" class="q-panel" hidden>
+                <span class="q-subheading" id="access-purpose-label">Purposes</span>
+                <div class="q-options" role="group" aria-labelledby="access-purpose-label">
+                    <label class="q-option" for="purpose-non-commercial">
+                        <input type="checkbox" id="purpose-non-commercial" name="access_purpose" value="non-commercial">
+                        <span>Non-commercial</span>
+                    </label>
+                    <label class="q-option" for="purpose-research">
+                        <input type="checkbox" id="purpose-research" name="access_purpose" value="research">
+                        <span>Research</span>
+                    </label>
+                    <label class="q-option" for="purpose-teaching">
+                        <input type="checkbox" id="purpose-teaching" name="access_purpose" value="teaching">
+                        <span>Teaching</span>
+                    </label>
+                    <label class="q-option" for="purpose-internal">
+                        <input type="checkbox" id="purpose-internal" name="access_purpose" value="internal-use">
+                        <span>Internal use within the organization</span>
+                    </label>
+                </div>
+            </div>
+            <label class="q-option" for="access-date">
+                <input type="checkbox" id="access-date" name="access_date_restriction" value="yes">
+                <span>From a certain date only</span>
+            </label>
+            <div id="access-date-panel" class="q-panel" hidden>
+                <label class="q-subheading" for="access-from-date">From</label>
+                <input type="date" id="access-from-date" name="access_from_date" class="q-control">
+            </div>
+            <label class="q-option" for="access-place">
+                <input type="checkbox" id="access-place" name="access_place_restriction" value="yes">
+                <span>In a certain place only</span>
+            </label>
+            <div id="access-place-panel" class="q-panel" hidden>
+                <label class="q-subheading" for="access-place-select">Place</label>
+                <select id="access-place-select" name="access_place" class="q-control">
+                    <option value="">Select a place</option>
+                </select>
+            </div>
+        </div>
+        <div class="q-nav">
+            <button type="button" id="access-back" class="btn-lada">Back</button>
+            <button type="button" id="access-next" class="btn-lada">Next</button>
+        </div>
+    </section>
+    <section id="step-sharealike" aria-labelledby="sharealike-title" hidden>
+        <h2 id="sharealike-title" tabindex="-1">ShareAlike<button type="button" class="q-info" aria-label="About ShareAlike" aria-describedby="sharealike-info"><span aria-hidden="true">i</span><span id="sharealike-info" class="q-info-tip" role="tooltip">If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.</span></button></h2>
+        <p id="sharealike-prompt" class="q-prompt">If they create derivative data or works, must they distribute them under the same license as the originals?</p>
+        <div class="q-options" role="radiogroup" aria-labelledby="sharealike-prompt">
+            <label class="q-option" for="sharealike-yes">
+                <input type="radio" id="sharealike-yes" name="sharealike" value="yes">
+                <span>Yes</span>
+            </label>
+            <label class="q-option" for="sharealike-no">
+                <input type="radio" id="sharealike-no" name="sharealike" value="no">
+                <span>No</span>
+            </label>
+        </div>
+        <div class="q-nav">
+            <button type="button" id="sharealike-back" class="btn-lada">Back</button>
+            <button type="button" id="sharealike-next" class="btn-lada">Next</button>
         </div>
     </section>
 </form>

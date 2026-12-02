@@ -22,7 +22,7 @@
     ];
 
     function fillPlaces(select) {
-        var names = new Intl.DisplayNames(["en"], { type: "region" });
+        var names = new Intl.DisplayNames(["en-US"], { type: "region" });
         var places = ISO_ALPHA2.map(function (code) {
             var label;
             try {
@@ -36,29 +36,33 @@
             return { value: code, label: label };
         }).filter(Boolean);
 
+        places.push({ value: "EU", label: "European Union" });
         places.sort(function (a, b) {
-            return a.label.localeCompare(b.label, "en");
+            return a.label.localeCompare(b.label, "en-US");
         });
 
-        [
-            { value: "CH", label: "Switzerland" },
-            { value: "EU", label: "European Union" }
-        ].forEach(function (place) {
-            var option = document.createElement("option");
-            option.value = place.value;
-            option.textContent = place.label;
-            select.appendChild(option);
+        ["CH", "FR", "DE", "IT", "EU"].forEach(function (code) {
+            appendPlace(select, places.find(function (place) {
+                return place.value === code;
+            }));
         });
+
+        var separator = document.createElement("option");
+        separator.disabled = true;
+        separator.value = "";
+        separator.textContent = "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500";
+        select.appendChild(separator);
 
         places.forEach(function (place) {
-            if (place.value === "CH") {
-                return;
-            }
-            var option = document.createElement("option");
-            option.value = place.value;
-            option.textContent = place.label;
-            select.appendChild(option);
+            appendPlace(select, place);
         });
+    }
+
+    function appendPlace(select, place) {
+        var option = document.createElement("option");
+        option.value = place.value;
+        option.textContent = place.label;
+        select.appendChild(option);
     }
 
     function bindStep(prefix) {
@@ -129,7 +133,7 @@
         });
 
         $("#" + prefix + "-from-date").on("change", function () {
-            if (this.min && this.value && this.value < this.min) {
+            if (this.max && this.value && this.value > this.max) {
                 this.value = "";
             }
         });
@@ -143,18 +147,9 @@
         });
     }
 
-    /* These four action questions only. Each may only narrow the previous one,
-       and editing one clears the later ones in this list. Questions after the
-       fourth are not in this list and must not be cleared by these edits.
-       Still to add: distribution, then sharing modifications. */
-    var ACTION_STEPS = ["access", "reproduce"];
-
-    function dayAfter(isoDate) {
-        var parts = isoDate.split("-");
-        var date = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
-        date.setUTCDate(date.getUTCDate() + 1);
-        return date.toISOString().slice(0, 10);
-    }
+    /* Screen order. Editing one clears only the later steps in this list.
+       Questions after Access are outside this list and must not be cleared. */
+    var ACTION_STEPS = ["share", "distribute", "reproduce", "access"];
 
     function formatIsoDate(isoDate) {
         var parts = isoDate.split("-");
@@ -195,7 +190,7 @@
         var $step = $("#step-" + prefix);
         $step.find(".is-locked").removeClass("is-locked");
         $step.find("input, select").prop("disabled", false);
-        $("#" + prefix + "-from-date").removeAttr("min");
+        $("#" + prefix + "-from-date").removeAttr("min").removeAttr("max");
         $step.find(".q-date-hint").prop("hidden", true);
         $("#contributor-questionnaire .q-lock-mirror").filter(function () {
             return $(this).data("step") === "step-" + prefix;
@@ -251,19 +246,18 @@
         if ($("#" + previous + "-date").prop("checked")) {
             var previousDate = $("#" + previous + "-from-date").val();
             if (previousDate) {
-                var earliest = dayAfter(previousDate);
                 var $currentDate = $("#" + prefix + "-from-date");
                 lockChecked($("#" + prefix + "-date"));
                 showLockedPanel("#" + prefix + "-date-panel");
-                $currentDate.attr("min", earliest);
-                if ($currentDate.val() && $currentDate.val() < earliest) {
-                    $currentDate.val("");
+                $currentDate.attr("max", previousDate);
+                if (!$currentDate.val() || $currentDate.val() > previousDate) {
+                    $currentDate.val(previousDate);
                 }
                 var $hint = $("#" + prefix + "-date-panel .q-date-hint");
                 if (!$hint.length) {
                     $hint = $("<p class='q-date-hint' hidden></p>").appendTo("#" + prefix + "-date-panel");
                 }
-                $hint.text("Only after " + formatIsoDate(previousDate) + ".").prop("hidden", false);
+                $hint.text("Not after " + formatIsoDate(previousDate) + ".").prop("hidden", false);
             }
         }
     }
@@ -458,26 +452,49 @@
     }
 
     $(function () {
-        bindStep("access");
+        bindStep("share");
+        bindStep("distribute");
         bindStep("reproduce");
+        bindStep("access");
 
         $("#start-questionnaire").on("click", function () {
             fadeSwap($("#contributor-intro"), $("#contributor-questionnaire"), function () {
-                $("#access-title").trigger("focus");
+                $("#share-title").trigger("focus");
             });
         });
 
-        $("#access-back").on("click", function () {
+        bindActionNext("share", "distribute");
+        bindActionNext("distribute", "reproduce");
+        bindActionNext("reproduce", "access");
+        bindActionNext("access", "sharealike");
+        bindActionNext("sharealike", null);
+
+        $("#share-back").on("click", function () {
             fadeSwap($("#contributor-questionnaire"), $("#contributor-intro"), function () {
                 $("#start-questionnaire").trigger("focus");
             });
         });
 
-        bindActionNext("access", "reproduce");
-        bindActionNext("reproduce", null);
+        $("#distribute-back").on("click", function () {
+            fadeSwap($("#step-distribute"), $("#step-share"), function () {
+                $("#share-title").trigger("focus");
+            });
+        });
 
         $("#reproduce-back").on("click", function () {
-            fadeSwap($("#step-reproduce"), $("#step-access"), function () {
+            fadeSwap($("#step-reproduce"), $("#step-distribute"), function () {
+                $("#distribute-title").trigger("focus");
+            });
+        });
+
+        $("#access-back").on("click", function () {
+            fadeSwap($("#step-access"), $("#step-reproduce"), function () {
+                $("#reproduce-title").trigger("focus");
+            });
+        });
+
+        $("#sharealike-back").on("click", function () {
+            fadeSwap($("#step-sharealike"), $("#step-access"), function () {
                 $("#access-title").trigger("focus");
             });
         });
