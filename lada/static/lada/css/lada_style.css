@@ -163,6 +163,23 @@ body {
     background: #fff;
 }
 
+.contributor-disclaimer {
+    max-width: 46rem;
+    margin: 0.85rem auto 0;
+    padding-left: 10px;
+    text-align: left;
+}
+
+.contributor-disclaimer a {
+    color: #b089aa;
+    font-size: 0.85rem;
+    text-decoration: underline;
+}
+
+.contributor-disclaimer a:hover {
+    color: var(--lada-accent);
+}
+
 .contributor-panel .prose {
     max-width: none;
     font-size: inherit;

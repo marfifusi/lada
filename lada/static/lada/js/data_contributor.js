@@ -483,6 +483,21 @@
         });
     }
 
+    /* Mostra o nasconde il Disclaimer sotto il riquadro, con la stessa sfumatura del cambio schermata. */
+    function fadeDisclaimer(visible) {
+        var $link = $("#contributor-disclaimer");
+        $link.stop(true);
+        if (visible) {
+            $link.prop("hidden", false).css("opacity", 0).animate({ opacity: 1 }, 450, function () {
+                $link.css("opacity", "");
+            });
+            return;
+        }
+        $link.animate({ opacity: 0 }, 450, function () {
+            $link.css("opacity", "").prop("hidden", true);
+        });
+    }
+
     /* All'avvio collega le quattro domande e i bottoni. ShareAlike non è un'azione e non va in bindStep. */
     $(function () {
         bindStep("share");
@@ -490,7 +505,12 @@
         bindStep("reproduce");
         bindStep("access");
 
+        $("#contributor-disclaimer a").on("click", function (event) {
+            event.preventDefault();
+        });
+
         $("#start-questionnaire").on("click", function () {
+            fadeDisclaimer(false);
             fadeSwap($("#contributor-intro"), $("#contributor-questionnaire"), function () {
                 $("#share-title").trigger("focus");
             });
@@ -504,6 +524,7 @@
 
         $("#share-back").on("click", function () {
             fadeSwap($("#contributor-questionnaire"), $("#contributor-intro"), function () {
+                fadeDisclaimer(true);
                 $("#start-questionnaire").trigger("focus");
             });
         });
