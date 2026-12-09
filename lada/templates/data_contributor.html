@@ -19,7 +19,112 @@
 </div>
 
 <form id="contributor-questionnaire" class="questionnaire" hidden>
-    <section id="step-share" aria-labelledby="share-title">
+    <section id="step-copyright" aria-labelledby="copyright-title">
+        <h2 id="copyright-title" tabindex="-1">Copyright awareness<button type="button" class="q-info" aria-label="About copyright awareness" aria-describedby="copyright-info"><span aria-hidden="true">i</span><span id="copyright-info" class="q-info-tip" role="tooltip">We want to make sure you're aware of any existing copyright in your data.</span></button></h2>
+        <p id="copyright-prompt" class="q-prompt">Do you know whether your data is protected by copyright?</p>
+        <div class="q-options" role="radiogroup" aria-labelledby="copyright-prompt">
+            <label class="q-option" for="copyright-yes">
+                <input type="radio" id="copyright-yes" name="copyright_known" value="yes">
+                <span>Yes</span>
+            </label>
+            <label class="q-option" for="copyright-no">
+                <input type="radio" id="copyright-no" name="copyright_known" value="no">
+                <span>No</span>
+            </label>
+            <p id="copyright-help" class="q-help" hidden>
+                <a href="#" id="copyright-help-link">How do I know if my research data is protected?</a>
+            </p>
+        </div>
+        <div class="q-nav">
+            <button type="button" id="copyright-back" class="btn-lada">Back</button>
+            <button type="button" id="copyright-next" class="btn-lada" hidden>Next</button>
+        </div>
+    </section>
+    <section id="step-rights" aria-labelledby="rights-title" hidden>
+        <h2 id="rights-title" tabindex="-1">Rights holder<button type="button" class="q-info" aria-label="About rights holders" aria-describedby="rights-info"><span aria-hidden="true">i</span><span id="rights-info" class="q-info-tip" role="tooltip">A rights holder is a person or organization that owns rights in the data. Collecting the data doesn't necessarily make you the rights holder.</span></button></h2>
+        <p id="rights-prompt" class="q-prompt">Are you the rights holder of the data you want to publish?</p>
+        <div class="q-options" role="radiogroup" aria-labelledby="rights-prompt">
+            <label class="q-option" for="rights-yes">
+                <input type="radio" id="rights-yes" name="rights_holder" value="yes">
+                <span>Yes</span>
+            </label>
+            <label class="q-option" for="rights-no">
+                <input type="radio" id="rights-no" name="rights_holder" value="no">
+                <span>No</span>
+            </label>
+            <label class="q-option" for="rights-unsure">
+                <input type="radio" id="rights-unsure" name="rights_holder" value="unsure">
+                <span>I'm not sure</span>
+            </label>
+            <p id="rights-help" class="q-help" hidden>
+                please <a href="#" id="rights-help-link">verify whether you are allowed to publish the data</a>.
+            </p>
+        </div>
+        <div class="q-nav">
+            <button type="button" id="rights-back" class="btn-lada">Back</button>
+            <button type="button" id="rights-next" class="btn-lada" hidden>Next</button>
+        </div>
+    </section>
+    <section id="step-licensed" aria-labelledby="licensed-title" hidden>
+        <h2 id="licensed-title" tabindex="-1">Existing license<button type="button" class="q-info" aria-label="About an existing license" aria-describedby="licensed-info"><span aria-hidden="true">i</span><span id="licensed-info" class="q-info-tip" role="tooltip">This asks whether someone else has already licensed the data you want to publish. Their license decides whether you may share it.</span></button></h2>
+        <p id="licensed-prompt" class="q-prompt">Are you using data that already has a license?</p>
+        <div class="q-options" role="radiogroup" aria-labelledby="licensed-prompt">
+            <label class="q-option" for="licensed-yes">
+                <input type="radio" id="licensed-yes" name="existing_license" value="yes">
+                <span>Yes</span>
+            </label>
+            <p id="licensed-help" class="q-help" hidden>
+                <a href="#" id="licensed-help-link">Check whether the license allows sharing</a>. <em>(You cannot continue from here, is that a problem?)</em>
+            </p>
+            <label class="q-option" for="licensed-no">
+                <input type="radio" id="licensed-no" name="existing_license" value="no">
+                <span>No</span>
+            </label>
+            <p id="licensed-block-note" class="q-help" hidden>You are not allowed to publish this data.</p>
+        </div>
+        <div class="q-nav">
+            <button type="button" id="licensed-back" class="btn-lada">Back</button>
+            <button type="button" id="licensed-next" class="btn-lada" hidden>Next</button>
+        </div>
+    </section>
+    <section id="step-people" aria-labelledby="people-title" hidden>
+        <h2 id="people-title" tabindex="-1">Identifiable people<button type="button" class="q-info" aria-label="About identifiable people" aria-describedby="people-info"><span aria-hidden="true">i</span><span id="people-info" class="q-info-tip" role="tooltip">People are identifiable if someone could work out who they are from the data, on its own or together with other information.</span></button></h2>
+        <p id="people-prompt" class="q-prompt">Are people identifiable in your data?</p>
+        <div class="q-options" role="radiogroup" aria-labelledby="people-prompt">
+            <label class="q-option" for="people-yes">
+                <input type="radio" id="people-yes" name="people_identifiable" value="yes">
+                <span>Yes</span>
+            </label>
+            <label class="q-option" for="people-no">
+                <input type="radio" id="people-no" name="people_identifiable" value="no">
+                <span>No</span>
+            </label>
+        </div>
+        <div class="q-nav">
+            <button type="button" id="people-back" class="btn-lada">Back</button>
+            <button type="button" id="people-next" class="btn-lada" hidden>Next</button>
+        </div>
+    </section>
+    <section id="step-permission" aria-labelledby="permission-title" hidden>
+        <h2 id="permission-title" tabindex="-1">Permission to publish<button type="button" class="q-info" aria-label="About permission to publish" aria-describedby="permission-info"><span aria-hidden="true">i</span><span id="permission-info" class="q-info-tip" role="tooltip">This asks whether you have a lawful basis to publish personal data, such as the consent of the people concerned.</span></button></h2>
+        <p id="permission-prompt" class="q-prompt">Do you have permission to publish the personal data contained in your data (for example, consent)?</p>
+        <div class="q-options" role="radiogroup" aria-labelledby="permission-prompt">
+            <label class="q-option" for="permission-yes">
+                <input type="radio" id="permission-yes" name="personal_data_permission" value="yes">
+                <span>Yes</span>
+            </label>
+            <label class="q-option" for="permission-no">
+                <input type="radio" id="permission-no" name="personal_data_permission" value="no">
+                <span>No</span>
+            </label>
+            <p id="permission-block-note" class="q-help" hidden>You are not allowed to publish this data.</p>
+        </div>
+        <div class="q-nav">
+            <button type="button" id="permission-back" class="btn-lada">Back</button>
+            <button type="button" id="permission-next" class="btn-lada" hidden>Next</button>
+        </div>
+    </section>
+    <section id="step-share" aria-labelledby="share-title" hidden>
         <h2 id="share-title" tabindex="-1">Share modifications<button type="button" class="q-info" aria-label="About sharing modifications" aria-describedby="share-info"><span aria-hidden="true">i</span><span id="share-info" class="q-info-tip" role="tooltip"><em>Share modifications</em> means that you allow others to share a version of your data that they have changed.</span></button></h2>
         <p id="share-prompt" class="q-prompt">Do you want to specify restrictions on <strong>sharing modified versions</strong> of your data?</p>
         <div class="q-options" role="group" aria-labelledby="share-prompt">
@@ -73,7 +178,7 @@
         </div>
         <div class="q-nav">
             <button type="button" id="share-back" class="btn-lada">Back</button>
-            <button type="button" id="share-next" class="btn-lada">Next</button>
+            <button type="button" id="share-next" class="btn-lada" hidden>Next</button>
         </div>
     </section>
     <section id="step-distribute" aria-labelledby="distribute-title" hidden>
@@ -130,7 +235,7 @@
         </div>
         <div class="q-nav">
             <button type="button" id="distribute-back" class="btn-lada">Back</button>
-            <button type="button" id="distribute-next" class="btn-lada">Next</button>
+            <button type="button" id="distribute-next" class="btn-lada" hidden>Next</button>
         </div>
     </section>
     <section id="step-reproduce" aria-labelledby="reproduce-title" hidden>
@@ -187,7 +292,7 @@
         </div>
         <div class="q-nav">
             <button type="button" id="reproduce-back" class="btn-lada">Back</button>
-            <button type="button" id="reproduce-next" class="btn-lada">Next</button>
+            <button type="button" id="reproduce-next" class="btn-lada" hidden>Next</button>
         </div>
     </section>
     <section id="step-access" aria-labelledby="access-title" hidden>
@@ -244,7 +349,7 @@
         </div>
         <div class="q-nav">
             <button type="button" id="access-back" class="btn-lada">Back</button>
-            <button type="button" id="access-next" class="btn-lada">Next</button>
+            <button type="button" id="access-next" class="btn-lada" hidden>Next</button>
         </div>
     </section>
     <section id="step-sharealike" aria-labelledby="sharealike-title" hidden>
@@ -262,7 +367,7 @@
         </div>
         <div class="q-nav">
             <button type="button" id="sharealike-back" class="btn-lada">Back</button>
-            <button type="button" id="sharealike-next" class="btn-lada">Next</button>
+            <button type="button" id="sharealike-next" class="btn-lada" hidden>Next</button>
         </div>
     </section>
 </form>

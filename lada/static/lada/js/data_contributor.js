@@ -152,6 +152,7 @@
         /* Vale solo per le modifiche dell'utente: un .prop o .val da codice non scatena change. */
         $("#step-" + prefix).on("change", "input, select", function () {
             resetFollowing(prefix);
+            updateNext(prefix, actionHasChoice(prefix));
             var $error = $("#step-" + prefix + " .q-step-error");
             if ($error.length && !$error.prop("hidden")) {
                 showStepError(prefix, missingAnswers(prefix));
@@ -297,6 +298,7 @@
             clearPanelMotion($panel);
             $panel.prop("hidden", true);
         });
+        updateNext(prefix, false);
     }
 
     /* Elenca i dettagli mancanti: scopo senza scopi, data senza giorno, luogo ancora vuoto. */
@@ -342,6 +344,7 @@
                 return;
             }
             syncFromPrevious(nextPrefix);
+            updateNext(nextPrefix, actionHasChoice(nextPrefix));
             fadeSwap($("#step-" + prefix), $("#step-" + nextPrefix), function () {
                 $("#" + nextPrefix + "-title").trigger("focus");
             });
@@ -464,6 +467,40 @@
         });
     }
 
+    /* Una delle quattro azioni ha una scelta quando è spuntato No oppure un vincolo. */
+    function actionHasChoice(prefix) {
+        return $("#" + prefix + "-none, #" + prefix + "-purpose, #" + prefix + "-date, #" + prefix + "-place")
+            .filter(":checked").length > 0;
+    }
+
+    /* Next resta nascosto finché non c'è una risposta che fa proseguire. */
+    function updateNext(prefix, visible) {
+        fadeButton($("#" + prefix + "-next"), visible);
+    }
+
+    /* Per una domanda a scelta singola, Next compare con qualunque risposta scelta. */
+    function bindVisibleNext(prefix) {
+        function update() {
+            updateNext(prefix, Boolean($("#step-" + prefix + " input[type=radio]:checked").val()));
+        }
+        $("#step-" + prefix).on("change", "input[type=radio]", update);
+        update();
+    }
+
+    /* Sfumatura breve per i bottoni condizionali. Se la scelta cambia, riparte dall'opacità corrente. */
+    function fadeButton($button, visible) {
+        $button.stop(true).prop("disabled", !visible);
+        if ($button.prop("hidden")) {
+            if (!visible) {
+                return;
+            }
+            $button.css("opacity", 0).prop("hidden", false);
+        }
+        $button.animate({ opacity: visible ? 1 : 0 }, 160, function () {
+            $button.prop("hidden", !visible).css("opacity", "");
+        });
+    }
+
     /* Sfumatura in uscita, poi in entrata, sulla stessa pagina. jQuery animate resta attivo anche se il sistema chiede meno animazioni. */
     function fadeSwap($from, $to, onShown) {
         /* Un secondo clic durante la sfumatura non deve far partire un altro cambio. */
@@ -480,6 +517,45 @@
             $to.animate({ opacity: 1 }, 450, function () {
                 $to.css("opacity", "");
             });
+        });
+    }
+
+    /* Passo da cui si è arrivati a Share modifications: Question 3 con No, oppure Question 4 con Yes. */
+    var shareReturn = { step: "#step-people", focus: "#people-title" };
+
+    /* Passa da una schermata all'altra e sposta il focus sul titolo di arrivo. */
+    function goTo(fromSelector, toSelector, focusSelector) {
+        fadeSwap($(fromSelector), $(toSelector), function () {
+            $(focusSelector).trigger("focus");
+        });
+    }
+
+    /* Apre Share modifications e ricorda la domanda a cui Back deve tornare. */
+    function goToShare(fromPrefix) {
+        shareReturn = { step: "#step-" + fromPrefix, focus: "#" + fromPrefix + "-title" };
+        goTo("#step-" + fromPrefix, "#step-share", "#share-title");
+    }
+
+    /* Una domanda a scelta singola: senza risposta resta ferma, altrimenti segue la strada di quel valore. */
+    function bindGate(prefix, routes, errorText) {
+        $("#step-" + prefix).on("change", "input", function () {
+            showStepError(prefix, []);
+        });
+        $("#" + prefix + "-next").on("click", function () {
+            var choice = $("#step-" + prefix + " input[type=radio]:checked").val();
+            if (!choice || !routes[choice]) {
+                showStepError(prefix, [errorText]);
+                return;
+            }
+            showStepError(prefix, []);
+            routes[choice]();
+        });
+    }
+
+    /* Back torna alla schermata indicata. */
+    function bindBack(buttonId, fromSelector, toSelector, focusSelector) {
+        $("#" + buttonId).on("click", function () {
+            goTo(fromSelector, toSelector, focusSelector);
         });
     }
 
@@ -512,21 +588,109 @@
         $("#start-questionnaire").on("click", function () {
             fadeDisclaimer(false);
             fadeSwap($("#contributor-intro"), $("#contributor-questionnaire"), function () {
-                $("#share-title").trigger("focus");
+                $("#copyright-title").trigger("focus");
             });
         });
+
+        /* Question 0. Next c'è solo con Yes. No mostra il link sotto e non fa proseguire. */
+        $("#copyright-help-link, #rights-help-link, #licensed-help-link").on("click", function (event) {
+            event.preventDefault();
+        });
+
+        function updateCopyrightControls() {
+            fadeButton($("#copyright-next"), $("#copyright-yes").prop("checked"));
+            showPanel("#copyright-help", $("#copyright-no").prop("checked"));
+        }
+
+        $("#step-copyright").on("change", "input[name=copyright_known]", updateCopyrightControls);
+        updateCopyrightControls();
+
+        $("#copyright-next").on("click", function () {
+            if (!$("#copyright-yes").prop("checked")) {
+                return;
+            }
+            goTo("#step-copyright", "#step-rights", "#rights-title");
+        });
+
+        /* Question 1. Con I'm not sure resta qui e mostra il link al posto di Next. */
+        function updateRightsControls() {
+            var choice = $("#step-rights input[name=rights_holder]:checked").val();
+            updateNext("rights", choice === "yes" || choice === "no");
+            showPanel("#rights-help", choice === "unsure");
+        }
+
+        $("#step-rights").on("change", "input[name=rights_holder]", updateRightsControls);
+        updateRightsControls();
+
+        /* Yes salta alla 3, No va alla 2. */
+        bindGate("rights", {
+            yes: function () {
+                goTo("#step-rights", "#step-people", "#people-title");
+            },
+            no: function () {
+                goTo("#step-rights", "#step-licensed", "#licensed-title");
+            }
+        }, "Select an answer.");
+
+        /* Question 2. Yes mostra il link, No la scritta. In entrambi i casi non si prosegue. */
+        function updateLicensedControls() {
+            var choice = $("#step-licensed input[name=existing_license]:checked").val();
+            updateNext("licensed", false);
+            showPanel("#licensed-help", choice === "yes");
+            showPanel("#licensed-block-note", choice === "no");
+        }
+
+        $("#step-licensed").on("change", "input[name=existing_license]", updateLicensedControls);
+        updateLicensedControls();
+
+        /* Question 3. Yes va alla 4. No entra nella scelta della licenza. */
+        bindVisibleNext("people");
+        bindGate("people", {
+            yes: function () {
+                goTo("#step-people", "#step-permission", "#permission-title");
+            },
+            no: function () {
+                goToShare("people");
+            }
+        }, "Select Yes or No.");
+
+        /* Question 4. Yes entra nella scelta della licenza. No mostra la scritta e non prosegue. */
+        function updatePermissionControls() {
+            var choice = $("#step-permission input[name=personal_data_permission]:checked").val();
+            updateNext("permission", choice === "yes");
+            showPanel("#permission-block-note", choice === "no");
+        }
+
+        $("#step-permission").on("change", "input[name=personal_data_permission]", updatePermissionControls);
+        updatePermissionControls();
+
+        bindGate("permission", {
+            yes: function () {
+                goToShare("permission");
+            }
+        }, "Select Yes or No.");
+
+        $("#copyright-back").on("click", function () {
+            fadeSwap($("#contributor-questionnaire"), $("#contributor-intro"), function () {
+                fadeDisclaimer(true);
+                $("#start-questionnaire").trigger("focus");
+            });
+        });
+
+        bindBack("rights-back", "#step-rights", "#step-copyright", "#copyright-title");
+        bindBack("licensed-back", "#step-licensed", "#step-rights", "#rights-title");
+        bindBack("people-back", "#step-people", "#step-rights", "#rights-title");
+        bindBack("permission-back", "#step-permission", "#step-people", "#people-title");
 
         bindActionNext("share", "distribute");
         bindActionNext("distribute", "reproduce");
         bindActionNext("reproduce", "access");
         bindActionNext("access", "sharealike");
         bindActionNext("sharealike", null);
+        bindVisibleNext("sharealike");
 
         $("#share-back").on("click", function () {
-            fadeSwap($("#contributor-questionnaire"), $("#contributor-intro"), function () {
-                fadeDisclaimer(true);
-                $("#start-questionnaire").trigger("focus");
-            });
+            goTo("#step-share", shareReturn.step, shareReturn.focus);
         });
 
         $("#distribute-back").on("click", function () {

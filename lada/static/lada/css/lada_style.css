@@ -346,6 +346,20 @@ body {
     font-size: 0.85rem;
 }
 
+.q-help {
+    margin: -0.5rem 0 0 1.7rem;
+    font-size: 0.85rem;
+}
+
+.q-help a {
+    color: #b089aa;
+    text-decoration: underline;
+}
+
+.q-help a:hover {
+    color: var(--lada-accent);
+}
+
 .q-panel {
     box-sizing: content-box;
     margin: -0.2rem 0 0.15rem 1.55rem;
