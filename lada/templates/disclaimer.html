@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Disclaimer{% endblock %}
+
+{% block content %}
+<h1>Disclaimer</h1>
+<div class="prose disclaimer-prose">
+    <h2>Why we don't use the CC0 licence</h2>
+    <p>
+        The present platform, primarily designed to support researchers and higher education institutions in Switzerland, does not provide the option to release content under the CC0 (Creative Commons Zero) licence.
+    </p>
+    <p>
+        This approach reflects, on the one hand, the current interpretative and practical difficulties surrounding the waiver of copyright under Swiss copyright law, with which the platform is intended to comply, and, on the other hand, established good practices in scientific research, which include, among other things, appropriate attribution of authorship and the ability to trace and verify the data and sources underlying the research.
+    </p>
+    <p>
+        The platform therefore favours sharing arrangements that enable the reuse of content while respecting the applicable legal framework and the principles of attribution, traceability and verifiability of scientific research.
+    </p>
+    <p><em>Other notes?</em></p>
+</div>
+<div class="q-nav disclaimer-nav">
+    <button type="button" id="disclaimer-back" class="btn-lada">Back</button>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById("disclaimer-back").addEventListener("click", function () {
+    if (document.referrer) {
+        history.back();
+    } else {
+        window.location.href = "{% url 'data_contributor' %}";
+    }
+});
+</script>
+{% endblock %}

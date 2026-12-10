@@ -11,3 +11,8 @@ def index(request):
 def data_contributor(request):
     context = {}
     return render(request, 'data_contributor.html', context=context)
+
+
+# Mostra il disclaimer sul perché la piattaforma non offre CC0
+def disclaimer(request):
+    return render(request, 'disclaimer.html')

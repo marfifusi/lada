@@ -77,10 +77,12 @@
         var $purpose = $("#" + prefix + "-purpose");
         var $date = $("#" + prefix + "-date");
         var $place = $("#" + prefix + "-place");
-        var restrictions = [$purpose, $date, $place];
+        var $except = $("#" + prefix + "-except");
+        var restrictions = [$purpose, $date, $place, $except];
         var purposePanel = "#" + prefix + "-purpose-panel";
         var datePanel = "#" + prefix + "-date-panel";
         var placePanel = "#" + prefix + "-place-panel";
+        var exceptPanel = "#" + prefix + "-except-panel";
 
         /* Toglie solo gli scopi ancora modificabili. Quelli bloccati restano. */
         function clearPurposes() {
@@ -97,49 +99,90 @@
         }
 
         /* Svuota il luogo, ma non se il menu è bloccato dalla domanda precedente. */
-        function clearPlaceValue() {
-            var $placeSelect = $("#" + prefix + "-place-select");
-            if ($place.prop("disabled")) {
+        function clearPlaceValue(kind, $box) {
+            var $placeSelect = $("#" + prefix + "-" + kind + "-select");
+            if ($box.prop("disabled")) {
                 return;
             }
             $placeSelect.val("");
         }
 
         fillPlaces(document.getElementById(prefix + "-place-select"));
+        fillPlaces(document.getElementById(prefix + "-except-select"));
+
+        /* Firefox ignora lo spegnimento di un'altra casella fatto dentro change. Si rifà a clic finito. */
+        function uncheckLater($box) {
+            if (!$box.length || $box.prop("disabled")) {
+                return;
+            }
+            setTimeout(function () {
+                if (!$box.prop("disabled")) {
+                    $box.prop("checked", false);
+                }
+            }, 0);
+        }
 
         $none.on("change", function () {
             if (!this.checked) {
                 return;
             }
-            restrictions.forEach(function ($box) {
-                if (!$box.prop("disabled")) {
-                    $box.prop("checked", false);
-                }
-            });
-            showPanel(purposePanel, false, clearPurposes);
-            showPanel(datePanel, false, clearDateValue);
-            showPanel(placePanel, false, clearPlaceValue);
+            setTimeout(function () {
+                restrictions.forEach(function ($box) {
+                    if (!$box.prop("disabled")) {
+                        $box.prop("checked", false);
+                    }
+                });
+                showPanel(purposePanel, false, clearPurposes);
+                showPanel(datePanel, false, clearDateValue);
+                showPanel(placePanel, false, function () {
+                    clearPlaceValue("place", $place);
+                });
+                showPanel(exceptPanel, false, function () {
+                    clearPlaceValue("except", $except);
+                });
+            }, 0);
         });
 
         $purpose.on("change", function () {
             if (this.checked) {
-                $none.prop("checked", false);
+                uncheckLater($none);
             }
             showPanel(purposePanel, this.checked, this.checked ? null : clearPurposes);
         });
 
         $date.on("change", function () {
             if (this.checked) {
-                $none.prop("checked", false);
+                uncheckLater($none);
             }
             showPanel(datePanel, this.checked, this.checked ? null : clearDateValue);
         });
 
-        $place.on("change", function () {
-            if (this.checked) {
-                $none.prop("checked", false);
+        /* Le due opzioni sul posto si escludono. Una già bloccata dalla domanda precedente non si tocca. */
+        function choosePlaceKind(selected, other, selectedPanel, otherPanel) {
+            if (selected.checked) {
+                uncheckLater($none);
+                if (!other.prop("disabled")) {
+                    setTimeout(function () {
+                        if (!other.prop("disabled")) {
+                            other.prop("checked", false);
+                        }
+                        showPanel(otherPanel, false, function () {
+                            clearPlaceValue(otherPanel === placePanel ? "place" : "except", other);
+                        });
+                    }, 0);
+                }
             }
-            showPanel(placePanel, this.checked, this.checked ? null : clearPlaceValue);
+            showPanel(selectedPanel, selected.checked, selected.checked ? null : function () {
+                clearPlaceValue(selectedPanel === placePanel ? "place" : "except", $(selected));
+            });
+        }
+
+        $place.on("change", function () {
+            choosePlaceKind(this, $except, placePanel, exceptPanel);
+        });
+
+        $except.on("change", function () {
+            choosePlaceKind(this, $place, exceptPanel, placePanel);
         });
 
         /* Il massimo è inclusivo: una data successiva si cancella, lo stesso giorno resta valido. */
@@ -227,7 +270,8 @@
 
         var previousRestricted = $("#" + previous + "-purpose").prop("checked")
             || $("#" + previous + "-date").prop("checked")
-            || $("#" + previous + "-place").prop("checked");
+            || $("#" + previous + "-place").prop("checked")
+            || $("#" + previous + "-except").prop("checked");
 
         if (previousRestricted) {
             lockOff($("#" + prefix + "-none"));
@@ -247,22 +291,29 @@
             });
         }
 
-        if ($("#" + previous + "-place").prop("checked")) {
-            var place = $("#" + previous + "-place-select").val();
-            if (place) {
-                lockChecked($("#" + prefix + "-place"));
-                showLockedPanel("#" + prefix + "-place-panel");
-                var $placeSelect = $("#" + prefix + "-place-select");
-                $placeSelect.val(place).prop("disabled", true);
-                /* Anche il menu disabilitato ha bisogno di un campo nascosto con lo stesso nome. */
-                $("<input>", {
-                    type: "hidden",
-                    class: "q-lock-mirror",
-                    name: $placeSelect.attr("name"),
-                    value: place,
-                    "data-step": "step-" + prefix
-                }).appendTo("#contributor-questionnaire");
-            }
+        /* Se prima è scelto un posto, l'altra opzione resta spenta e tutte e due si bloccano. */
+        var inheritedKind = $("#" + previous + "-place").prop("checked") ? "place"
+            : ($("#" + previous + "-except").prop("checked") ? "except" : "");
+        var inheritedPlace = inheritedKind ? $("#" + previous + "-" + inheritedKind + "-select").val() : "";
+        if (inheritedKind && inheritedPlace) {
+            var otherKind = inheritedKind === "place" ? "except" : "place";
+            lockChecked($("#" + prefix + "-" + inheritedKind));
+            lockOff($("#" + prefix + "-" + otherKind));
+            var $otherPanel = $("#" + prefix + "-" + otherKind + "-panel");
+            $otherPanel.stop(true, true);
+            clearPanelMotion($otherPanel);
+            $otherPanel.prop("hidden", true);
+            showLockedPanel("#" + prefix + "-" + inheritedKind + "-panel");
+            var $placeSelect = $("#" + prefix + "-" + inheritedKind + "-select");
+            $placeSelect.val(inheritedPlace).prop("disabled", true);
+            /* Anche il menu disabilitato ha bisogno di un campo nascosto con lo stesso nome. */
+            $("<input>", {
+                type: "hidden",
+                class: "q-lock-mirror",
+                name: $placeSelect.attr("name"),
+                value: inheritedPlace,
+                "data-step": "step-" + prefix
+            }).appendTo("#contributor-questionnaire");
         }
 
         if ($("#" + previous + "-date").prop("checked")) {
@@ -292,7 +343,8 @@
         $step.find("input[type=checkbox]").prop("checked", false);
         $("#" + prefix + "-from-date").val("");
         $("#" + prefix + "-place-select").val("");
-        ["purpose", "date", "place"].forEach(function (kind) {
+        $("#" + prefix + "-except-select").val("");
+        ["purpose", "date", "place", "except"].forEach(function (kind) {
             var $panel = $("#" + prefix + "-" + kind + "-panel");
             $panel.stop(true, true);
             clearPanelMotion($panel);
@@ -310,7 +362,8 @@
         if ($("#" + prefix + "-date").prop("checked") && !$("#" + prefix + "-from-date").val()) {
             missing.push("Choose a date.");
         }
-        if ($("#" + prefix + "-place").prop("checked") && !$("#" + prefix + "-place-select").val()) {
+        if (($("#" + prefix + "-place").prop("checked") && !$("#" + prefix + "-place-select").val())
+                || ($("#" + prefix + "-except").prop("checked") && !$("#" + prefix + "-except-select").val())) {
             missing.push("Select a place.");
         }
         return missing;
@@ -469,7 +522,7 @@
 
     /* Una delle quattro azioni ha una scelta quando è spuntato No oppure un vincolo. */
     function actionHasChoice(prefix) {
-        return $("#" + prefix + "-none, #" + prefix + "-purpose, #" + prefix + "-date, #" + prefix + "-place")
+        return $("#" + prefix + "-none, #" + prefix + "-purpose, #" + prefix + "-date, #" + prefix + "-place, #" + prefix + "-except")
             .filter(":checked").length > 0;
     }
 
@@ -580,10 +633,6 @@
         bindStep("distribute");
         bindStep("reproduce");
         bindStep("access");
-
-        $("#contributor-disclaimer a").on("click", function (event) {
-            event.preventDefault();
-        });
 
         $("#start-questionnaire").on("click", function () {
             fadeDisclaimer(false);
