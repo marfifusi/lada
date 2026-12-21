@@ -34,38 +34,67 @@
   },
   "permission": [
     {
+      "action": "read"
+    },
+    {
       "action": [
-        "cc:Reproduction",
-        "cc:Distribution"
-      ],
-      "duty": [
         {
-          "action": [
-            "cc:Attribution",
-            "cc:Notice"
+          "rdf:value": { "@id": "cc:Reproduction" },
+          "refinement": [
+            {
+              "leftOperand": "purpose",
+              "operator": "eq",
+              "rightOperand": "nonCommercial"
+            }
           ]
         }
       ]
     },
     {
       "action": [
-        "cc:DerivativeWorks"
+        {
+          "rdf:value": { "@id": "cc:Distribution" },
+          "refinement": [
+            {
+              "leftOperand": "purpose",
+              "operator": "eq",
+              "rightOperand": "nonCommercial"
+            }
+          ]
+        }
       ],
       "duty": [
         {
-          "action": [
-            "cc:Attribution",
-            "cc:Notice",
-            "cc:ShareAlike"
-          ]
+          "action": "cc:Attribution"
+        },
+        {
+          "action": "cc:Notice"
         }
       ]
-    }
-  ],
-  "prohibition": [
+    },
     {
       "action": [
-        "cc:CommercialUse"
+        {
+          "rdf:value": { "@id": "cc:DerivativeWorks" },
+          "refinement": [
+            {
+              "leftOperand": "purpose",
+              "operator": "eq",
+              "rightOperand": "nonCommercial"
+            }
+          ]
+        }
+      ],
+      "duty": [
+        {
+          "action": "cc:Attribution"
+        },
+        {
+          "action": "cc:Notice"
+        },
+        {
+          "action": "cc:ShareAlike"
+        }
       ]
     }
   ]

@@ -34,11 +34,16 @@
   },
   "permission": [
     {
-      "action": [
-        "cc:Reproduction",
-        "cc:Distribution",
-        "cc:DerivativeWorks"
-      ]
+      "action": "read"
+    },
+    {
+      "action": "cc:Reproduction"
+    },
+    {
+      "action": "cc:Distribution"
+    },
+    {
+      "action": "cc:DerivativeWorks"
     }
   ]
 }

@@ -34,30 +34,33 @@
   },
   "permission": [
     {
-      "action": [
-        "cc:Reproduction",
-        "cc:Distribution"
-      ],
+      "action": "read"
+    },
+    {
+      "action": "cc:Reproduction"
+    },
+    {
+      "action": "cc:Distribution",
       "duty": [
         {
-          "action": [
-            "cc:Attribution",
-            "cc:Notice"
-          ]
+          "action": "cc:Attribution"
+        },
+        {
+          "action": "cc:Notice"
         }
       ]
     },
     {
-      "action": [
-        "cc:DerivativeWorks"
-      ],
+      "action": "cc:DerivativeWorks",
       "duty": [
         {
-          "action": [
-            "cc:Attribution",
-            "cc:Notice",
-            "cc:ShareAlike"
-          ]
+          "action": "cc:Attribution"
+        },
+        {
+          "action": "cc:Notice"
+        },
+        {
+          "action": "cc:ShareAlike"
         }
       ]
     }

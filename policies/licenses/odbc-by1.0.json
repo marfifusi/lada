@@ -31,16 +31,24 @@
   },
   "permission": [
     {
-      "action": [
-        "cc:Reproduction",
-        "cc:Distribution",
-        "cc:DerivativeWorks"
-      ],
+      "action": "read"
+    },
+    {
+      "action": "cc:Reproduction"
+    },
+    {
+      "action": "cc:Distribution",
       "duty": [
         {
-          "action": [
-            "cc:Attribution"
-          ]
+          "action": "cc:Attribution"
+        }
+      ]
+    },
+    {
+      "action": "cc:DerivativeWorks",
+      "duty": [
+        {
+          "action": "cc:Attribution"
         }
       ]
     }
