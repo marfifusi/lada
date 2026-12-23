@@ -32,7 +32,7 @@
                 <span>No</span>
             </label>
             <p id="copyright-help" class="q-help" hidden>
-                <a href="#" id="copyright-help-link">How do I know if my research data is protected?</a>
+                <a href="https://www.ccdigitallaw.ch/introduction/" id="copyright-help-link" target="_blank" rel="noopener noreferrer">How do I know if my research data is protected?</a>
             </p>
         </div>
         <div class="q-nav">
@@ -57,7 +57,7 @@
                 <span>I'm not sure</span>
             </label>
             <p id="rights-help" class="q-help" hidden>
-                please <a href="#" id="rights-help-link">verify whether you are allowed to publish the data</a>.
+                please <a href="https://www.ccdigitallaw.ch/introduction/" id="rights-help-link" target="_blank" rel="noopener noreferrer">verify whether you are allowed to publish the data</a>.
             </p>
         </div>
         <div class="q-nav">
@@ -74,7 +74,7 @@
                 <span>Yes</span>
             </label>
             <p id="licensed-help" class="q-help" hidden>
-                <a href="#" id="licensed-help-link">Check whether the license allows sharing</a>. <em>(You cannot continue from here, is that a problem?)</em>
+                Please reuse the data according to the terms of the existing license.
             </p>
             <label class="q-option" for="licensed-no">
                 <input type="radio" id="licensed-no" name="existing_license" value="no">
@@ -151,10 +151,6 @@
                         <input type="checkbox" id="share-purpose-teaching" name="share_purpose" value="teaching">
                         <span>Teaching</span>
                     </label>
-                    <label class="q-option" for="share-purpose-internal">
-                        <input type="checkbox" id="share-purpose-internal" name="share_purpose" value="internal-use">
-                        <span>Internal use within the organization</span>
-                    </label>
                 </div>
             </div>
             <label class="q-option" for="share-date">
@@ -167,23 +163,25 @@
             </div>
             <label class="q-option" for="share-place">
                 <input type="checkbox" id="share-place" name="share_place_restriction" value="yes">
-                <span>In a certain place only</span>
+                <span>Only in certain places</span>
             </label>
             <div id="share-place-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="share-place-select">Place</label>
-                <select id="share-place-select" name="share_place" class="q-control">
+                <label class="q-subheading" for="share-place-select">Places</label>
+                <select id="share-place-select" class="q-control">
                     <option value="">Select a place</option>
                 </select>
+                <ul id="share-place-list" class="q-place-list" aria-label="Selected places"></ul>
             </div>
             <label class="q-option" for="share-except">
                 <input type="checkbox" id="share-except" name="share_except_restriction" value="yes">
-                <span>Everywhere except in a certain place</span>
+                <span>Everywhere except certain places</span>
             </label>
             <div id="share-except-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="share-except-select">Place</label>
-                <select id="share-except-select" name="share_except_place" class="q-control">
+                <label class="q-subheading" for="share-except-select">Places</label>
+                <select id="share-except-select" class="q-control">
                     <option value="">Select a place</option>
                 </select>
+                <ul id="share-except-list" class="q-place-list" aria-label="Selected places"></ul>
             </div>
         </div>
         <div class="q-nav">
@@ -218,10 +216,6 @@
                         <input type="checkbox" id="distribute-purpose-teaching" name="distribute_purpose" value="teaching">
                         <span>Teaching</span>
                     </label>
-                    <label class="q-option" for="distribute-purpose-internal">
-                        <input type="checkbox" id="distribute-purpose-internal" name="distribute_purpose" value="internal-use">
-                        <span>Internal use within the organization</span>
-                    </label>
                 </div>
             </div>
             <label class="q-option" for="distribute-date">
@@ -234,23 +228,25 @@
             </div>
             <label class="q-option" for="distribute-place">
                 <input type="checkbox" id="distribute-place" name="distribute_place_restriction" value="yes">
-                <span>In a certain place only</span>
+                <span>Only in certain places</span>
             </label>
             <div id="distribute-place-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="distribute-place-select">Place</label>
-                <select id="distribute-place-select" name="distribute_place" class="q-control">
+                <label class="q-subheading" for="distribute-place-select">Places</label>
+                <select id="distribute-place-select" class="q-control">
                     <option value="">Select a place</option>
                 </select>
+                <ul id="distribute-place-list" class="q-place-list" aria-label="Selected places"></ul>
             </div>
             <label class="q-option" for="distribute-except">
                 <input type="checkbox" id="distribute-except" name="distribute_except_restriction" value="yes">
-                <span>Everywhere except in a certain place</span>
+                <span>Everywhere except certain places</span>
             </label>
             <div id="distribute-except-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="distribute-except-select">Place</label>
-                <select id="distribute-except-select" name="distribute_except_place" class="q-control">
+                <label class="q-subheading" for="distribute-except-select">Places</label>
+                <select id="distribute-except-select" class="q-control">
                     <option value="">Select a place</option>
                 </select>
+                <ul id="distribute-except-list" class="q-place-list" aria-label="Selected places"></ul>
             </div>
         </div>
         <div class="q-nav">
@@ -285,10 +281,6 @@
                         <input type="checkbox" id="reproduce-purpose-teaching" name="reproduce_purpose" value="teaching">
                         <span>Teaching</span>
                     </label>
-                    <label class="q-option" for="reproduce-purpose-internal">
-                        <input type="checkbox" id="reproduce-purpose-internal" name="reproduce_purpose" value="internal-use">
-                        <span>Internal use within the organization</span>
-                    </label>
                 </div>
             </div>
             <label class="q-option" for="reproduce-date">
@@ -301,23 +293,25 @@
             </div>
             <label class="q-option" for="reproduce-place">
                 <input type="checkbox" id="reproduce-place" name="reproduce_place_restriction" value="yes">
-                <span>In a certain place only</span>
+                <span>Only in certain places</span>
             </label>
             <div id="reproduce-place-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="reproduce-place-select">Place</label>
-                <select id="reproduce-place-select" name="reproduce_place" class="q-control">
+                <label class="q-subheading" for="reproduce-place-select">Places</label>
+                <select id="reproduce-place-select" class="q-control">
                     <option value="">Select a place</option>
                 </select>
+                <ul id="reproduce-place-list" class="q-place-list" aria-label="Selected places"></ul>
             </div>
             <label class="q-option" for="reproduce-except">
                 <input type="checkbox" id="reproduce-except" name="reproduce_except_restriction" value="yes">
-                <span>Everywhere except in a certain place</span>
+                <span>Everywhere except certain places</span>
             </label>
             <div id="reproduce-except-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="reproduce-except-select">Place</label>
-                <select id="reproduce-except-select" name="reproduce_except_place" class="q-control">
+                <label class="q-subheading" for="reproduce-except-select">Places</label>
+                <select id="reproduce-except-select" class="q-control">
                     <option value="">Select a place</option>
                 </select>
+                <ul id="reproduce-except-list" class="q-place-list" aria-label="Selected places"></ul>
             </div>
         </div>
         <div class="q-nav">
@@ -352,10 +346,6 @@
                         <input type="checkbox" id="purpose-teaching" name="access_purpose" value="teaching">
                         <span>Teaching</span>
                     </label>
-                    <label class="q-option" for="purpose-internal">
-                        <input type="checkbox" id="purpose-internal" name="access_purpose" value="internal-use">
-                        <span>Internal use within the organization</span>
-                    </label>
                 </div>
             </div>
             <label class="q-option" for="access-date">
@@ -365,26 +355,6 @@
             <div id="access-date-panel" class="q-panel" hidden>
                 <label class="q-subheading" for="access-from-date">From</label>
                 <input type="date" id="access-from-date" name="access_from_date" class="q-control">
-            </div>
-            <label class="q-option" for="access-place">
-                <input type="checkbox" id="access-place" name="access_place_restriction" value="yes">
-                <span>In a certain place only</span>
-            </label>
-            <div id="access-place-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="access-place-select">Place</label>
-                <select id="access-place-select" name="access_place" class="q-control">
-                    <option value="">Select a place</option>
-                </select>
-            </div>
-            <label class="q-option" for="access-except">
-                <input type="checkbox" id="access-except" name="access_except_restriction" value="yes">
-                <span>Everywhere except in a certain place</span>
-            </label>
-            <div id="access-except-panel" class="q-panel" hidden>
-                <label class="q-subheading" for="access-except-select">Place</label>
-                <select id="access-except-select" name="access_except_place" class="q-control">
-                    <option value="">Select a place</option>
-                </select>
             </div>
         </div>
         <div class="q-nav">
@@ -410,11 +380,50 @@
             <button type="button" id="sharealike-next" class="btn-lada" hidden>Next</button>
         </div>
     </section>
+    <section id="step-attribution" aria-labelledby="attribution-title" hidden>
+        <h2 id="attribution-title" tabindex="-1">9. Attribution details<button type="button" class="q-info" aria-label="About attribution details" aria-describedby="attribution-info"><span aria-hidden="true">i</span><span id="attribution-info" class="q-info-tip" role="tooltip">Attribution details help others credit your data. You can leave any of these fields empty.</span></button></h2>
+        <p id="attribution-prompt" class="q-prompt">How should others attribute your data? All fields are optional.</p>
+        <div class="q-fields">
+            <div class="q-field">
+                <label class="q-subheading" for="attribution-title-work">Title of work</label>
+                <input type="text" id="attribution-title-work" name="attribution_title" class="q-control" placeholder="Untitled" autocomplete="off">
+            </div>
+            <div class="q-field">
+                <label class="q-subheading" for="attribution-creator">Creator of work</label>
+                <input type="text" id="attribution-creator" name="attribution_creator" class="q-control" placeholder="Unknown" autocomplete="off">
+            </div>
+            <div class="q-field">
+                <label class="q-subheading" for="attribution-link">Link to work</label>
+                <input type="text" id="attribution-link" name="attribution_link" class="q-control" placeholder="https://repository.example.org/dataset" autocomplete="off">
+            </div>
+            <div class="q-field">
+                <label class="q-subheading" for="attribution-year">Year of creation</label>
+                <input type="text" id="attribution-year" name="attribution_year" class="q-control" placeholder="2000" autocomplete="off">
+            </div>
+        </div>
+        <div class="q-nav">
+            <button type="button" id="attribution-back" class="btn-lada">Back</button>
+            <button type="button" id="attribution-search" class="btn-lada">Search</button>
+        </div>
+    </section>
 </form>
 </div>
+<nav class="q-progress" id="contributor-progress" hidden aria-label="Questionnaire progress">
+    <ol class="q-progress-list">
+        <li class="q-progress-step" data-step="1"><span class="q-progress-dot">1</span><span class="q-progress-label">Copyright awareness</span><span class="q-progress-track" aria-hidden="true"><span class="q-progress-fill"></span></span></li>
+        <li class="q-progress-step" data-step="2"><span class="q-progress-dot">2</span><span class="q-progress-label">Rights holder</span><span class="q-progress-track" aria-hidden="true"><span class="q-progress-fill"></span></span></li>
+        <li class="q-progress-step" data-step="3"><span class="q-progress-dot">3</span><span class="q-progress-label">Identifiable people</span><span class="q-progress-track" aria-hidden="true"><span class="q-progress-fill"></span></span></li>
+        <li class="q-progress-step" data-step="4"><span class="q-progress-dot">4</span><span class="q-progress-label">Share modifications</span><span class="q-progress-track" aria-hidden="true"><span class="q-progress-fill"></span></span></li>
+        <li class="q-progress-step" data-step="5"><span class="q-progress-dot">5</span><span class="q-progress-label">Distribution</span><span class="q-progress-track" aria-hidden="true"><span class="q-progress-fill"></span></span></li>
+        <li class="q-progress-step" data-step="6"><span class="q-progress-dot">6</span><span class="q-progress-label">Reproducing</span><span class="q-progress-track" aria-hidden="true"><span class="q-progress-fill"></span></span></li>
+        <li class="q-progress-step" data-step="7"><span class="q-progress-dot">7</span><span class="q-progress-label">Access</span><span class="q-progress-track" aria-hidden="true"><span class="q-progress-fill"></span></span></li>
+        <li class="q-progress-step" data-step="8"><span class="q-progress-dot">8</span><span class="q-progress-label">ShareAlike</span><span class="q-progress-track" aria-hidden="true"><span class="q-progress-fill"></span></span></li>
+        <li class="q-progress-step" data-step="9"><span class="q-progress-dot">9</span><span class="q-progress-label">Attribution details</span></li>
+    </ol>
+</nav>
 <p class="contributor-disclaimer" id="contributor-disclaimer"><a href="{% url 'disclaimer' %}">Disclaimer</a></p>
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'lada/js/data_contributor.js' %}?v=20261210-2" defer></script>
+<script src="{% static 'lada/js/data_contributor.js' %}?v=20261223-22" defer></script>
 {% endblock %}

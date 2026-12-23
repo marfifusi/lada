@@ -179,6 +179,120 @@ body {
     text-align: left;
 }
 
+.q-progress {
+    max-width: 46rem;
+    margin: 3.15rem auto 0;
+}
+
+.q-progress-list {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.q-progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 0;
+    position: relative;
+    min-width: 0;
+    padding: 0 0.15rem;
+}
+
+.q-progress-track {
+    position: absolute;
+    top: calc(0.925rem - 1.5px);
+    left: calc(50% + 1.05rem);
+    right: calc(-50% + 1.05rem);
+    height: 3px;
+    border-radius: 999px;
+    background: #ddd4db;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.q-progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--lada-accent);
+}
+
+.q-progress-label {
+    display: block;
+    margin-top: 0.4rem;
+    max-width: 100%;
+    color: #9a8d96;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.q-progress-step.is-complete .q-progress-label,
+.q-progress-step.is-current .q-progress-label {
+    color: var(--lada-accent);
+}
+
+.q-progress-step.is-current .q-progress-label {
+    font-weight: 700;
+}
+
+.q-progress-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border: 2px solid #d4c8d1;
+    border-radius: 50%;
+    background: #fff;
+    color: #9a8d96;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.q-progress-step.is-complete .q-progress-dot,
+.q-progress-step.is-current .q-progress-dot {
+    border-color: var(--lada-accent);
+    background: var(--lada-accent);
+    color: #fff;
+}
+
+.q-progress-step.is-current .q-progress-dot {
+    box-shadow: 0 0 0 3px rgba(137, 89, 128, 0.18);
+}
+
+.q-progress-step.is-linked .q-progress-fill {
+    width: 100%;
+}
+
+.q-progress-step.is-complete .q-progress-dot {
+    font-size: 0.95rem;
+}
+
+.q-progress-step.is-jumpable {
+    cursor: pointer;
+}
+
+.q-progress-step.is-jumpable:hover .q-progress-dot,
+.q-progress-step.is-jumpable:focus .q-progress-dot {
+    background: #73486b;
+    border-color: #73486b;
+}
+
+.q-progress-step.is-jumpable:focus {
+    outline: none;
+}
+
 .contributor-disclaimer a {
     color: #b089aa;
     font-size: 0.85rem;
@@ -399,6 +513,67 @@ body {
     max-width: 100%;
 }
 
+.q-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.q-field .q-subheading {
+    margin-bottom: 0.4rem;
+}
+
+.q-field .q-control {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.q-place-list {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.q-place-list:empty {
+    display: none;
+}
+
+.q-place-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.35rem 0.55rem;
+    background: #fff;
+    border: 1px solid #e3d8e0;
+    border-radius: 5px;
+    font-size: 1.05rem;
+}
+
+.q-place-item.is-locked {
+    color: #9a9a9a;
+    background: #f3f3f3;
+}
+
+.q-place-remove {
+    border: 0;
+    background: transparent;
+    color: var(--lada-link);
+    cursor: pointer;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 1.15rem;
+    line-height: 1;
+    padding: 0.1rem 0.3rem;
+}
+
+.q-place-remove:hover {
+    color: var(--lada-link-hover);
+}
+
 .site-footer {
     background: var(--lada-footer);
     color: #fff;
@@ -447,6 +622,38 @@ body {
         margin-top: 1.75rem;
         padding: 1.35rem 1.1rem 1.5rem;
         font-size: 1.05rem;
+    }
+
+    .q-progress {
+        margin-top: 2.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+    }
+
+    .q-progress-step.is-complete .q-progress-dot {
+        font-size: 0.82rem;
+    }
+
+    .q-progress-list {
+        min-width: 43rem;
+    }
+
+    .q-progress-dot {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 0.68rem;
+    }
+
+    .q-progress-track {
+        top: calc(0.75rem - 1px);
+        left: calc(50% + 0.85rem);
+        right: calc(-50% + 0.85rem);
+        height: 2px;
+    }
+
+    .q-progress-label {
+        margin-top: 0.3rem;
+        font-size: 0.62rem;
     }
 
     .footer-bar {
