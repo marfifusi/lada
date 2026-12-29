@@ -488,6 +488,28 @@ body {
     color: var(--lada-accent);
 }
 
+.search-fields {
+    margin: 0;
+}
+
+.search-field {
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) 1fr;
+    gap: 0.35rem 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #eee4ea;
+}
+
+.search-field dt {
+    margin: 0;
+    font-weight: 600;
+}
+
+.search-field dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
 .q-panel {
     box-sizing: content-box;
     margin: -0.2rem 0 0.15rem 1.55rem;

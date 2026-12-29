@@ -1,5 +1,5 @@
 /* Questionario del data contributor, tutto su una pagina: i passi si mostrano e si nascondono qui.
-   L'invio finale non c'è ancora. */
+   Search invia il form alla pagina search. */
 /* Chiusura su jQuery: tutto il questionario vive qui dentro. */
 (function ($) {
     /* Codici paese ISO alpha-2. I nomi li produce il browser in inglese americano. */
@@ -517,12 +517,14 @@
         var exceptWasChecked = $("#" + prefix + "-except").prop("checked");
         releaseStep(prefix);
 
-        /* Su Access i luoghi non si applicano: un vincolo di posto precedente non blocca No. */
+        /* Su Access No dipende solo dalla data precedente: senza data, No resta cliccabile. */
         var hasPlace = $("#" + prefix + "-place").length > 0;
-        var previousRestricted = $("#" + previous + "-purpose").prop("checked")
-            || $("#" + previous + "-date").prop("checked")
-            || (hasPlace && ($("#" + previous + "-place").prop("checked")
-                || $("#" + previous + "-except").prop("checked")));
+        var previousRestricted = prefix === "access"
+            ? $("#" + previous + "-date").prop("checked")
+            : ($("#" + previous + "-purpose").prop("checked")
+                || $("#" + previous + "-date").prop("checked")
+                || (hasPlace && ($("#" + previous + "-place").prop("checked")
+                    || $("#" + previous + "-except").prop("checked"))));
 
         if (previousRestricted) {
             lockOff($("#" + prefix + "-none"));
@@ -804,8 +806,12 @@
         });
     }
 
-    /* Una delle quattro azioni ha una scelta quando è spuntato No oppure un vincolo. */
+    /* Una delle quattro azioni ha una scelta quando è spuntato No oppure un vincolo.
+       Su Access contano solo No e la data: gli scopi ereditati restano nascosti. */
     function actionHasChoice(prefix) {
+        if (prefix === "access") {
+            return $("#access-none, #access-date").filter(":checked").length > 0;
+        }
         return $("#" + prefix + "-none, #" + prefix + "-purpose, #" + prefix + "-date, #" + prefix + "-place, #" + prefix + "-except")
             .filter(":checked").length > 0;
     }
@@ -1335,12 +1341,16 @@
 
         bindBack("attribution-back", "#step-attribution", "#step-sharealike", "#sharealike-title");
 
-        /* Search per ora non è collegato: non invia il form e non cambia schermata. */
-
-        /* L'invio unico arriva solo alla fine: per ora il form non parte. */
+        /* Solo Search può inviare il questionario. Un Invio su un altro passo non parte. */
         $("#contributor-questionnaire").on("submit", function (event) {
-            /* Impedisce l'invio finché il form non è collegato. */
-            event.preventDefault();
+            var nativeEvent = event.originalEvent;
+            var submitter = nativeEvent && nativeEvent.submitter;
+            var fromSearch = submitter
+                ? submitter.id === "attribution-search"
+                : !$("#step-attribution").prop("hidden");
+            if (!fromSearch) {
+                event.preventDefault();
+            }
         });
     });
 }(jQuery));

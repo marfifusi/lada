@@ -18,7 +18,8 @@
     </p>
 </div>
 
-<form id="contributor-questionnaire" class="questionnaire" hidden>
+<form id="contributor-questionnaire" class="questionnaire" method="post" action="{% url 'search' %}" hidden>
+    {% csrf_token %}
     <section id="step-copyright" aria-labelledby="copyright-title">
         <h2 id="copyright-title" tabindex="-1">1. Copyright awareness<button type="button" class="q-info" aria-label="About copyright awareness" aria-describedby="copyright-info"><span aria-hidden="true">i</span><span id="copyright-info" class="q-info-tip" role="tooltip">We want to make sure you're aware of any existing copyright in your data.</span></button></h2>
         <p id="copyright-prompt" class="q-prompt">Do you know whether your data is protected by copyright?</p>
@@ -403,7 +404,7 @@
         </div>
         <div class="q-nav">
             <button type="button" id="attribution-back" class="btn-lada">Back</button>
-            <button type="button" id="attribution-search" class="btn-lada">Search</button>
+            <button type="submit" id="attribution-search" class="btn-lada">Search</button>
         </div>
     </section>
 </form>
@@ -425,5 +426,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'lada/js/data_contributor.js' %}?v=20261223-22" defer></script>
+<script src="{% static 'lada/js/data_contributor.js' %}?v=20261229-3" defer></script>
 {% endblock %}
