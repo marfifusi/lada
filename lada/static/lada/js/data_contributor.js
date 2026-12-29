@@ -1,5 +1,6 @@
 /* Questionario del data contributor, tutto su una pagina: i passi si mostrano e si nascondono qui.
    L'invio finale non c'è ancora. */
+/* Chiusura su jQuery: tutto il questionario vive qui dentro. */
 (function ($) {
     /* Codici paese ISO alpha-2. I nomi li produce il browser in inglese americano. */
     var ISO_ALPHA2 = [
@@ -29,6 +30,7 @@
             return;
         }
         var names = new Intl.DisplayNames(["en-US"], { type: "region" });
+        /* Trasforma ogni codice ISO nel nome inglese del paese, se il browser lo conosce. */
         var places = ISO_ALPHA2.map(function (code) {
             var label;
             try {
@@ -44,12 +46,14 @@
         }).filter(Boolean);
 
         places.push({ value: "EU", label: "European Union" });
+        /* Ordina i paesi per nome, in inglese americano. */
         places.sort(function (a, b) {
             return a.label.localeCompare(b.label, "en-US");
         });
 
         /* Svizzera, Francia, Germania, Italia e Unione Europea restano anche nell'elenco sotto: il doppione è voluto. */
         ["CH", "FR", "DE", "IT", "EU"].forEach(function (code) {
+            /* Cerca il paese da mettere in cima al menu. */
             appendPlace(select, places.find(function (place) {
                 return place.value === code;
             }));
@@ -62,6 +66,7 @@
         separator.textContent = "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500";
         select.appendChild(separator);
 
+        /* Poi aggiunge l'elenco alfabetico completo. */
         places.forEach(function (place) {
             appendPlace(select, place);
         });
@@ -80,12 +85,14 @@
         return prefix + "-" + kind + "-list";
     }
 
+    /* Id del menu a tendina dei luoghi, distinti tra ammessi ed esclusi. */
     function placeSelectId(prefix, kind) {
         return prefix + "-" + kind + "-select";
     }
 
     /* Codici già in lista, nell'ordine di aggiunta. */
     function selectedCodes(prefix, kind) {
+        /* Legge il codice di ogni riga già presente in lista. */
         return $("#" + placeListId(prefix, kind) + " .q-place-item").map(function () {
             return $(this).attr("data-code");
         }).get();
@@ -98,6 +105,7 @@
 
     /* Nome visibile del luogo, preso dal menu già riempito. */
     function placeLabel(prefix, kind, code) {
+        /* Cerca nel menu la voce con quel codice. */
         var label = $("#" + placeSelectId(prefix, kind) + " option").filter(function () {
             return this.value === code;
         }).first().text();
@@ -107,6 +115,7 @@
     /* I luoghi già in lista restano nel menu, ma non si possono aggiungere di nuovo. */
     function refreshPlaceOptions(prefix, kind) {
         var selected = selectedCodes(prefix, kind);
+        /* Disabilita nel menu i luoghi già scelti. */
         $("#" + placeSelectId(prefix, kind) + " option").each(function () {
             if (!this.value) {
                 return;
@@ -119,6 +128,7 @@
     function syncPlaceFields(prefix, kind) {
         var $panel = $("#" + prefix + "-" + kind + "-panel");
         $panel.children("input.q-place-value").remove();
+        /* Un campo nascosto per ogni luogo in lista, così il form li invia. */
         selectedCodes(prefix, kind).forEach(function (code) {
             $("<input>", {
                 type: "hidden",
@@ -150,9 +160,11 @@
     /* Ricostruisce la lista: prima i luoghi bloccati, poi quelli ancora modificabili. */
     function setPlaceList(prefix, kind, lockedCodes, openCodes) {
         $("#" + placeListId(prefix, kind)).empty();
+        /* Prima i luoghi ereditati e bloccati. */
         lockedCodes.forEach(function (code) {
             appendPlaceItem(prefix, kind, code, true);
         });
+        /* Poi quelli ancora modificabili, se non sono già tra i bloccati. */
         openCodes.forEach(function (code) {
             if (lockedCodes.indexOf(code) === -1) {
                 appendPlaceItem(prefix, kind, code, false);
@@ -174,6 +186,7 @@
 
     /* Toglie un luogo, ma solo se non è bloccato dalla domanda precedente. */
     function removePlace(prefix, kind, code) {
+        /* Trova la riga della lista con quel codice. */
         var $item = $("#" + placeListId(prefix, kind) + " .q-place-item").filter(function () {
             return $(this).attr("data-code") === code;
         });
@@ -202,6 +215,7 @@
         var $date = $("#" + prefix + "-date");
         var $place = $("#" + prefix + "-place");
         var $except = $("#" + prefix + "-except");
+        /* Tiene solo i vincoli che questa domanda ha davvero, perché Access non ha i luoghi. */
         var restrictions = [$purpose, $date, $place, $except].filter(function ($box) {
             return $box.length;
         });
@@ -243,6 +257,7 @@
 
             /* Scegliere un luogo dal menu lo aggiunge subito alla lista. */
             ["place", "except"].forEach(function (kind) {
+                /* Scegliere un luogo dal menu lo aggiunge subito alla lista. */
                 $("#" + prefix + "-" + kind + "-select").on("change", function () {
                     var code = this.value;
                     if (!code || this.disabled) {
@@ -253,6 +268,7 @@
                     notifyActionChange(prefix);
                 });
 
+                /* Il pulsante × toglie il luogo, se non è bloccato. */
                 $("#" + prefix + "-" + kind + "-list").on("click", ".q-place-remove", function () {
                     removePlace(prefix, kind, $(this).closest(".q-place-item").attr("data-code"));
                     notifyActionChange(prefix);
@@ -265,6 +281,7 @@
             if (!$box.length || $box.prop("disabled")) {
                 return;
             }
+            /* Lo spegnimento avviene dopo il change, altrimenti Firefox lo ignora. */
             setTimeout(function () {
                 if (!$box.prop("disabled")) {
                     $box.prop("checked", false);
@@ -272,11 +289,14 @@
             }, 0);
         }
 
+        /* No spegne gli altri vincoli e chiude i sottomenu. */
         $none.on("change", function () {
             if (!this.checked) {
                 return;
             }
+            /* Si aspetta la fine del clic, poi si spengono i vincoli e si chiudono i pannelli. */
             setTimeout(function () {
+                /* Toglie la spunta solo dai vincoli ancora modificabili. */
                 restrictions.forEach(function ($box) {
                     if (!$box.prop("disabled")) {
                         $box.prop("checked", false);
@@ -285,16 +305,21 @@
                 showPanel(purposePanel, false, clearPurposes);
                 showPanel(datePanel, false, clearDateValue);
                 if (hasPlace) {
+                    /* Chiude il pannello dei luoghi ammessi e poi svuota la lista. */
                     showPanel(placePanel, false, function () {
+                        /* Dopo la chiusura si svuota la lista dei luoghi ammessi. */
                         clearPlaceValue("place", $place);
                     });
+                    /* Chiude il pannello dei luoghi esclusi e poi svuota la lista. */
                     showPanel(exceptPanel, false, function () {
+                        /* Dopo la chiusura si svuota la lista dei luoghi esclusi. */
                         clearPlaceValue("except", $except);
                     });
                 }
             }, 0);
         });
 
+        /* Lo scopo apre o chiude il pannello e spegne No. */
         $purpose.on("change", function () {
             if (this.checked) {
                 uncheckLater($none);
@@ -302,6 +327,7 @@
             showPanel(purposePanel, this.checked, this.checked ? null : clearPurposes);
         });
 
+        /* La data apre o chiude il pannello e spegne No. */
         $date.on("change", function () {
             if (this.checked) {
                 uncheckLater($none);
@@ -315,26 +341,33 @@
             if (selected.checked) {
                 uncheckLater($none);
                 if (!other.prop("disabled")) {
+                    /* Dopo il clic si spegne l'altra opzione sul luogo e si chiude il suo pannello. */
                     setTimeout(function () {
                         if (!other.prop("disabled")) {
                             other.prop("checked", false);
                         }
+                        /* A pannello chiuso si svuota la lista dell'opzione spenta. */
                         showPanel(otherPanel, false, function () {
+                            /* Chiudendo l'altro pannello si svuota la lista corrispondente. */
                             clearPlaceValue(otherPanel === placePanel ? "place" : "except", other);
                         });
                     }, 0);
                 }
             }
+            /* Apre il pannello scelto; se si toglie la spunta, a chiusura svuota la lista. */
             showPanel(selectedPanel, selected.checked, selected.checked ? null : function () {
+                /* Togliendo la spunta si svuota la lista di questo vincolo. */
                 clearPlaceValue(selectedPanel === placePanel ? "place" : "except", $(selected));
             });
         }
 
         if (hasPlace) {
+            /* Only in certain places esclude Except in certain places. */
             $place.on("change", function () {
                 choosePlaceKind(this, $except, placePanel, exceptPanel);
             });
 
+            /* Except in certain places esclude Only in certain places. */
             $except.on("change", function () {
                 choosePlaceKind(this, $place, exceptPanel, placePanel);
             });
@@ -342,6 +375,7 @@
 
         /* Il minimo è oggi in Svizzera. Il massimo, se c'è, è inclusivo: lo stesso giorno resta valido. */
         $("#" + prefix + "-from-date").on("change", function () {
+            /* Se la data esce dai limiti, il campo si svuota. */
             applyDateBounds(prefix, this.max || "");
             if (this.value && this.min && this.value < this.min) {
                 this.value = "";
@@ -354,6 +388,7 @@
         /* Vale solo per le modifiche dell'utente: un .prop o .val da codice non scatena change.
            I menu dei luoghi hanno già il loro gestore, che aggiunge il luogo alla lista. */
         $("#step-" + prefix).on("change", "input, select", function () {
+            /* I menu dei luoghi hanno già il loro gestore. */
             if (this.id === prefix + "-place-select" || this.id === prefix + "-except-select") {
                 return;
             }
@@ -457,6 +492,7 @@
         $step.find("input, select").prop("disabled", false);
         $("#" + prefix + "-from-date").removeAttr("max");
         applyDateBounds(prefix);
+        /* Toglie i campi nascosti creati per i valori bloccati di questa domanda. */
         $("#contributor-questionnaire .q-lock-mirror").filter(function () {
             return $(this).data("step") === "step-" + prefix;
         }).remove();
@@ -492,6 +528,7 @@
             lockOff($("#" + prefix + "-none"));
         }
 
+        /* Scopi già scelti nella domanda precedente, da ereditare e bloccare. */
         var keptPurposes = $("#" + previous + "-purpose-panel input:checked").map(function () {
             return this.value;
         }).get();
@@ -499,6 +536,7 @@
             lockChecked($("#" + prefix + "-purpose"));
             /* Su Access il pannello ha q-not-shown: non compare, ma le caselle bloccate creano i campi che il form invia. */
             showLockedPanel("#" + prefix + "-purpose-panel");
+            /* Blocca gli scopi ereditati; gli altri restano spenti. */
             $("#" + prefix + "-purpose-panel input").each(function () {
                 if (keptPurposes.indexOf(this.value) !== -1) {
                     lockChecked($(this));
@@ -522,6 +560,7 @@
             showLockedPanel("#" + prefix + "-place-panel");
             /* I luoghi di prima restano selezionati e bloccati. Quelli aggiunti qui si possono ancora togliere. */
             var extraPlaces = keptPlaces.filter(function (code) {
+                /* Tiene solo i luoghi aggiunti in questa domanda. */
                 return inheritedPlaces.indexOf(code) === -1;
             });
             setPlaceList(prefix, "place", inheritedPlaces, extraPlaces);
@@ -536,7 +575,9 @@
             showLockedPanel("#" + prefix + "-except-panel");
             /* Al contrario: non si aggiungono luoghi, ma si possono togliere quelli già esclusi. */
             var remainingExcepts = exceptWasChecked
+                /* Se Except era già spuntato, si tengono solo i luoghi ancora ammessi dal vincolo precedente. */
                 ? keptExcepts.filter(function (code) {
+                    /* Restano solo i luoghi esclusi già presenti nella domanda precedente. */
                     return inheritedExcepts.indexOf(code) !== -1;
                 })
                 : inheritedExcepts;
@@ -573,6 +614,7 @@
             $("#" + prefix + "-except-select").val("");
             setPlaceList(prefix, "except", [], []);
         }
+        /* Chiude tutti i sottomenu di questa domanda. */
         ["purpose", "date", "place", "except"].forEach(function (kind) {
             var $panel = $("#" + prefix + "-" + kind + "-panel");
             $panel.stop(true, true);
@@ -615,6 +657,7 @@
             $error.prop("hidden", true);
             return;
         }
+        /* Ogni messaggio mancante diventa una riga dell'avviso. */
         missing.forEach(function (text) {
             $error.append($("<span></span>").text(text));
         });
@@ -623,6 +666,7 @@
 
     /* Next controlla la domanda e, se è completa, apre la successiva. Senza un passo dopo, non avanza. */
     function bindActionNext(prefix, nextPrefix) {
+        /* Al clic, Next valida la domanda e solo dopo apre la successiva. */
         $("#" + prefix + "-next").on("click", function () {
             var missing = missingAnswers(prefix);
             showStepError(prefix, missing);
@@ -631,7 +675,9 @@
             }
             syncFromPrevious(nextPrefix);
             updateNext(nextPrefix, actionHasChoice(nextPrefix));
+            /* Passa alla domanda successiva e poi porta il focus sul suo titolo. */
             fadeSwap($("#step-" + prefix), $("#step-" + nextPrefix), function () {
+                /* A cambio finito, il focus va sul titolo della domanda nuova. */
                 $("#" + nextPrefix + "-title").trigger("focus");
             });
         });
@@ -723,7 +769,9 @@
             var end = openBox($panel);
             /* Si misura aperto, poi si riparte da zero: altrimenti il testo sotto non scorre. */
             $panel.css($.extend({ overflow: "hidden" }, start));
+            /* Apre il sottomenu animando altezza e opacità. */
             $panel.animate(end, PANEL_MS, function () {
+                /* A animazione finita si tolgono gli stili temporanei. */
                 clearPanelMotion($panel);
             });
             return;
@@ -737,6 +785,7 @@
         }
 
         $panel.css($.extend({ overflow: "hidden" }, currentBox($panel)));
+        /* Chiude il sottomenu animando altezza e opacità fino a zero. */
         $panel.animate({
             height: 0,
             paddingTop: 0,
@@ -744,7 +793,9 @@
             marginTop: 0,
             marginBottom: 0,
             opacity: 0
+        /* A chiusura, nasconde il pannello e pulisce gli stili. */
         }, PANEL_MS, function () {
+            /* A chiusura finita il pannello torna nascosto e si esegue l'eventuale pulizia. */
             clearPanelMotion($panel);
             $panel.prop("hidden", true);
             if (onHidden) {
@@ -766,6 +817,7 @@
 
     /* Per una domanda a scelta singola, Next compare con qualunque risposta scelta. */
     function bindVisibleNext(prefix) {
+        /* Mostra Next appena c'è una risposta selezionata. */
         function update() {
             updateNext(prefix, Boolean($("#step-" + prefix + " input[type=radio]:checked").val()));
         }
@@ -784,7 +836,9 @@
             }
             $button.css("opacity", 0).prop("hidden", false);
         }
+        /* Sfuma il bottone in entrata o in uscita. */
         $button.animate({ opacity: visible ? 1 : 0 }, 160, function () {
+            /* A sfumatura finita il bottone resta visibile o nascosto, senza opacità residua. */
             $button.prop("hidden", !visible).css("opacity", "");
         });
         /* I pallini successivi dipendono da Next: se sparisce, non si salta più avanti. */
@@ -822,7 +876,9 @@
             return;
         }
         $box.css({ height: startHeight, overflow: "hidden" });
+        /* Anima l'altezza del riquadro verso quella della nuova domanda. */
         $box.stop(true).animate({ height: endHeight }, SWAP_MS, function () {
+            /* A ridimensionamento finito il riquadro torna ad altezza automatica. */
             $box.css({ height: "", overflow: "" });
         });
     }
@@ -837,7 +893,9 @@
         /* Il tratto si colora piano, nello stesso tempo della sfumatura della domanda. */
         animateProgressFill($from, $to, 900);
         var startHeight = $(".contributor-panel").outerHeight();
+        /* Fa sparire la domanda corrente, poi mostra quella di arrivo. */
         $from.stop(true).animate({ opacity: 0 }, SWAP_MS, function () {
+            /* A uscita finita si nasconde la domanda di partenza e si mostra quella di arrivo. */
             /* Si tiene l'altezza di prima mentre si cambia domanda, poi si anima verso quella nuova. */
             $(".contributor-panel").css({ height: startHeight, overflow: "hidden" });
             $from.css("opacity", "").prop("hidden", true).removeData("fading");
@@ -847,7 +905,9 @@
                 onShown();
             }
             animatePanelHeight(startHeight);
+            /* Fa comparire la nuova domanda. */
             $to.animate({ opacity: 1 }, SWAP_MS, function () {
+                /* A entrata finita si toglie l'opacità temporanea. */
                 $to.css("opacity", "");
             });
         });
@@ -858,7 +918,9 @@
 
     /* Passa da una schermata all'altra e sposta il focus sul titolo di arrivo. */
     function goTo(fromSelector, toSelector, focusSelector) {
+        /* Cambia schermata e, a sfumatura finita, sposta il focus. */
         fadeSwap($(fromSelector), $(toSelector), function () {
+            /* A cambio finito il focus va sul titolo di arrivo. */
             $(focusSelector).trigger("focus");
         });
     }
@@ -871,9 +933,11 @@
 
     /* Una domanda a scelta singola: senza risposta resta ferma, altrimenti segue la strada di quel valore. */
     function bindGate(prefix, routes, errorText) {
+        /* Cambiare risposta toglie l'errore precedente. */
         $("#step-" + prefix).on("change", "input", function () {
             showStepError(prefix, []);
         });
+        /* Next resta fermo se manca la risposta, altrimenti segue la strada di quel valore. */
         $("#" + prefix + "-next").on("click", function () {
             var choice = $("#step-" + prefix + " input[type=radio]:checked").val();
             if (!choice || !routes[choice]) {
@@ -887,6 +951,7 @@
 
     /* Back torna alla schermata indicata. */
     function bindBack(buttonId, fromSelector, toSelector, focusSelector) {
+        /* Il clic su Back riporta alla schermata indicata. */
         $("#" + buttonId).on("click", function () {
             goTo(fromSelector, toSelector, focusSelector);
         });
@@ -937,6 +1002,7 @@
     /* Colora i pallini già percorsi e il tratto fino alla domanda corrente. */
     function updateProgress() {
         var $progress = $("#contributor-progress");
+        /* La domanda corrente è la prima section ancora visibile. */
         var $current = $("#contributor-questionnaire section").filter(function () {
             return !this.hidden;
         }).first();
@@ -949,6 +1015,7 @@
         }
 
         $progress.prop("hidden", !questionnaireOpen);
+        /* Aggiorna ogni pallino: colore, cliccabilità e numero o spunta. */
         $progress.find(".q-progress-step").each(function () {
             var step = Number($(this).attr("data-step"));
             var reached = questionnaireOpen && Boolean(reachedSteps[step]);
@@ -1021,6 +1088,7 @@
         if (!segments.length) {
             return;
         }
+        /* Ogni tratto vuoto si colora in sequenza. */
         segments.forEach(function (segment, index) {
             var $step = $(".q-progress-step[data-step='" + segment + "']");
             var $fill = $step.find(".q-progress-fill");
@@ -1029,9 +1097,11 @@
             animatingSegments[segment] = true;
             $step.removeClass("is-linked").addClass("is-filling");
             $fill.stop(true, true).css("width", "0");
+            /* Ogni tratto parte dopo il precedente, così il riempimento è in sequenza. */
             window.setTimeout(function () {
                 /* La barra cresce da sinistra a destra, in modo lineare. */
                 $fill.animate({ width: "100%" }, each, "linear", function () {
+                    /* A riempimento finito il tratto resta pieno e smette di essere in animazione. */
                     animatingSegments[segment] = false;
                     $step.removeClass("is-filling").addClass("is-linked");
                     $fill.css("width", "100%");
@@ -1043,6 +1113,7 @@
     /* Porta a una domanda già attraversata. Avanti solo se Next è visibile. */
     function goToProgressStep(step) {
         var target = PROGRESS_TARGETS[step];
+        /* Parte dalla domanda attualmente visibile. */
         var $from = $("#contributor-questionnaire section").filter(function () {
             return !this.hidden;
         }).first();
@@ -1069,12 +1140,16 @@
         var $link = $("#contributor-disclaimer");
         $link.stop(true);
         if (visible) {
+            /* Fa comparire il Disclaimer con una sfumatura. */
             $link.prop("hidden", false).css("opacity", 0).animate({ opacity: 1 }, 450, function () {
+                /* A comparsa finita si toglie l'opacità temporanea. */
                 $link.css("opacity", "");
             });
             return;
         }
+        /* Fa sparire il Disclaimer con una sfumatura. */
         $link.animate({ opacity: 0 }, 450, function () {
+            /* A scomparsa finita il link torna nascosto. */
             $link.css("opacity", "").prop("hidden", true);
         });
     }
@@ -1086,19 +1161,23 @@
         bindStep("reproduce");
         bindStep("access");
 
+        /* Start apre il questionario dalla prima domanda e nasconde il Disclaimer. */
         $("#start-questionnaire").on("click", function () {
             resetReachedSteps();
             fadeDisclaimer(false);
+            /* A questionario aperto aggiorna i pallini e porta il focus sulla prima domanda. */
             fadeSwap($("#contributor-intro"), $("#contributor-questionnaire"), function () {
                 updateProgress();
                 $("#copyright-title").trigger("focus");
             });
         });
 
+        /* Un clic su un pallino già raggiungibile porta a quella domanda. */
         $("#contributor-progress").on("click", ".q-progress-step.is-jumpable", function () {
             goToProgressStep(Number($(this).attr("data-step")));
         });
 
+        /* Invio o spazio su un pallino fanno lo stesso del clic. */
         $("#contributor-progress").on("keydown", ".q-progress-step.is-jumpable", function (event) {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
@@ -1120,6 +1199,7 @@
         $("#step-copyright").on("change", "input[name=copyright_known]", updateCopyrightControls);
         updateCopyrightControls();
 
+        /* Next della domanda 0 apre la domanda sui diritti, solo se è scelto Yes. */
         $("#copyright-next").on("click", function () {
             if (!$("#copyright-yes").prop("checked")) {
                 return;
@@ -1139,9 +1219,11 @@
 
         /* Yes salta alla 3, No va alla 2. */
         bindGate("rights", {
+            /* Yes salta la domanda sulla licenza già esistente. */
             yes: function () {
                 goTo("#step-rights", "#step-people", "#people-title");
             },
+            /* No apre la domanda sulla licenza già esistente. */
             no: function () {
                 goTo("#step-rights", "#step-licensed", "#licensed-title");
             }
@@ -1161,9 +1243,11 @@
         /* Question 3. Yes va alla 4. No entra nella scelta della licenza. */
         bindVisibleNext("people");
         bindGate("people", {
+            /* Yes apre la domanda sul permesso per i dati personali. */
             yes: function () {
                 goTo("#step-people", "#step-permission", "#permission-title");
             },
+            /* No entra nella scelta della licenza. */
             no: function () {
                 goToShare("people");
             }
@@ -1180,12 +1264,15 @@
         updatePermissionControls();
 
         bindGate("permission", {
+            /* Yes entra nella scelta della licenza. */
             yes: function () {
                 goToShare("permission");
             }
         }, "Select Yes or No.");
 
+        /* Back dalla prima domanda torna all'introduzione e rimostra il Disclaimer. */
         $("#copyright-back").on("click", function () {
+            /* A ritorno sull'introduzione aggiorna i pallini, rimostra il Disclaimer e riporta il focus su Start. */
             fadeSwap($("#contributor-questionnaire"), $("#contributor-intro"), function () {
                 updateProgress();
                 fadeDisclaimer(true);
@@ -1209,29 +1296,38 @@
             goTo("#step-sharealike", "#step-attribution", "#attribution-title");
         });
 
+        /* Back da Share modifications torna alla domanda da cui si è arrivati. */
         $("#share-back").on("click", function () {
             goTo("#step-share", shareReturn.step, shareReturn.focus);
         });
 
+        /* Back da Distribute torna a Share. */
         $("#distribute-back").on("click", function () {
+            /* A cambio finito il focus torna sul titolo di Share. */
             fadeSwap($("#step-distribute"), $("#step-share"), function () {
                 $("#share-title").trigger("focus");
             });
         });
 
+        /* Back da Reproduce torna a Distribute. */
         $("#reproduce-back").on("click", function () {
+            /* A cambio finito il focus torna sul titolo di Distribute. */
             fadeSwap($("#step-reproduce"), $("#step-distribute"), function () {
                 $("#distribute-title").trigger("focus");
             });
         });
 
+        /* Back da Access torna a Reproduce. */
         $("#access-back").on("click", function () {
+            /* A cambio finito il focus torna sul titolo di Reproduce. */
             fadeSwap($("#step-access"), $("#step-reproduce"), function () {
                 $("#reproduce-title").trigger("focus");
             });
         });
 
+        /* Back da ShareAlike torna ad Access. */
         $("#sharealike-back").on("click", function () {
+            /* A cambio finito il focus torna sul titolo di Access. */
             fadeSwap($("#step-sharealike"), $("#step-access"), function () {
                 $("#access-title").trigger("focus");
             });
@@ -1243,6 +1339,7 @@
 
         /* L'invio unico arriva solo alla fine: per ora il form non parte. */
         $("#contributor-questionnaire").on("submit", function (event) {
+            /* Impedisce l'invio finché il form non è collegato. */
             event.preventDefault();
         });
     });

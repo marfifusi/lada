@@ -1,4 +1,4 @@
-"""Connect to MongoDB, verify the lada database, and list its collections."""
+# Si collega a MongoDB, verifica il database lada e ne elenca le collection.
 
 import sys
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
-# Allow running this file directly (python db_manage/db_check.py).
+# Consente di lanciare questo file direttamente (python db_manage/db_check.py).
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -16,8 +16,8 @@ from db_info.db_info import DB_AUTH
 TARGET_DB = 'lada'
 
 
+# Apre un client MongoDB con le credenziali di db_info.
 def connect():
-    """Open a MongoDB client using credentials from db_info."""
     return MongoClient(
         host=DB_AUTH['address'],
         username=DB_AUTH['user'],
@@ -27,8 +27,8 @@ def connect():
     )
 
 
+# Restituisce True se il database lada esiste, e ne stampa le collection.
 def check_lada(client):
-    """Return True if the lada database exists, and print its collections."""
     client.admin.command('ping')
     database_names = client.list_database_names()
 
@@ -48,6 +48,7 @@ def check_lada(client):
     return True
 
 
+# Apre la connessione, controlla lada e chiude il client.
 def main():
     client = None
     try:

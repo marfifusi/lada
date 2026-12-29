@@ -1,11 +1,6 @@
-"""
-ASGI config for lada_project project.
-
-It exposes the ASGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/6.0/howto/deployment/asgi/
-"""
+# Configurazione ASGI del progetto lada_project.
+# Espone l'applicazione ASGI nella variabile application.
+# Documentazione: https://docs.djangoproject.com/en/6.0/howto/deployment/asgi/
 
 import os
 

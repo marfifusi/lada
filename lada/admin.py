@@ -1,3 +1,3 @@
 from django.contrib import admin
 
-# Register your models here.
+# I modelli dell'app lada si registrano qui.

@@ -1,3 +1,3 @@
 from django.db import models
 
-# Create your models here.
+# I modelli dell'app lada si definiscono qui.
